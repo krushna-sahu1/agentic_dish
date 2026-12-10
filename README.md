@@ -20,8 +20,7 @@ Built with Next.js 15 (App Router) · Tailwind v4 · CopilotKit (AG-UI, v2 API) 
 ## Architecture
 
 ```
-app/(home)       /  the restaurant's home page
-app/(landing)    /landing  the page that sells the product to owners (copy in lib/landing.ts)
+app/(home)       /  the home page: sells the product to owners, links to the guest demo (/menu)
 app/(public)     /menu, /menu/[slug], /about, /contact
 app/(auth)       /login (email+password, phone OTP, Google), /signup, /reset-password, /update-password
 app/(customer)   /cart /checkout /orders /orders/[id] /reservations /profile /favorites   (login required)
@@ -119,6 +118,6 @@ Cron — `vercel.json` has no crons, so the deploy stays within the Hobby plan. 
    To remove the schedules, run the commented "undo" block at the end of that file.
 
 ## Using it for another restaurant
-1. Edit `lib/business.ts` (and `lib/landing.ts` for the sales page).
+1. Edit `lib/business.ts` (and the home page copy in `app/(home)/page.tsx`).
 2. Change the colour tokens at the top of `app/globals.css` and the mark in `components/site/Logo.tsx`.
 3. Replace the menu, tables and `restaurant_settings` rows in `supabase/seed.sql`, then run `npm run db:setup` on a new Supabase project.

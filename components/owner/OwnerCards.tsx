@@ -381,7 +381,7 @@ export function OrderListCard({ title, orders }: { title: string; orders: OwnerO
 }
 
 export function AlertCard({ alerts }: { alerts: { id: string; title: string; body: string | null; severity: string; created_at: string }[] }) {
-  if (!alerts.length) return <p className="my-1 text-sm text-muted-foreground">No alerts. 🎉</p>;
+  if (!alerts.length) return <p className="my-1 text-sm text-muted-foreground">No alerts.</p>;
   return (
     <ul className="my-2 w-full space-y-1.5">
       {alerts.slice(0, 10).map((a) => (

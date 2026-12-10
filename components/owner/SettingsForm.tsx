@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Input, Label, Select, Textarea } from "@/components/ui/input";
+import { Input, Label, Select } from "@/components/ui/input";
 import type { Settings } from "@/lib/types";
 import { ChangeDialog } from "./ChangeDialog";
 
@@ -24,7 +24,6 @@ export function SettingsForm({ settings }: { settings: Settings }) {
   const [f, setF] = useState({
     is_open_override: settings.is_open_override,
     accepting_orders: settings.accepting_orders,
-    announcement: settings.announcement ?? "",
     delivery_fee: settings.delivery_fee_paise / 100,
     free_delivery_above: settings.free_delivery_above_paise / 100,
     packaging_fee: settings.packaging_fee_paise / 100,
@@ -44,7 +43,6 @@ export function SettingsForm({ settings }: { settings: Settings }) {
       args: {
         is_open_override: f.is_open_override,
         accepting_orders: f.accepting_orders,
-        announcement: f.announcement || null,
         delivery_fee_paise: Math.round(f.delivery_fee * 100),
         free_delivery_above_paise: Math.round(f.free_delivery_above * 100),
         packaging_fee_paise: Math.round(f.packaging_fee * 100),
@@ -82,10 +80,6 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         <label className="flex items-center gap-2 self-end text-sm">
           <input type="checkbox" className="size-4 accent-[var(--primary)]" checked={f.accepting_orders} onChange={(e) => setF({ ...f, accepting_orders: e.target.checked })} /> Accepting online orders
         </label>
-        <div className="sm:col-span-2">
-          <Label htmlFor="ann">Announcement banner</Label>
-          <Textarea id="ann" maxLength={200} value={f.announcement} onChange={(e) => setF({ ...f, announcement: e.target.value })} className="min-h-14" />
-        </div>
       </section>
       <section className="grid gap-4 rounded-[18px] border bg-card p-5 sm:p-6 sm:grid-cols-3">
         {num("delivery_fee", "Delivery fee (₹)")}

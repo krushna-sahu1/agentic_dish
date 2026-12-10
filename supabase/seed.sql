@@ -16,7 +16,7 @@ select setseed(0.42);
 insert into public.restaurant_settings (
   name, tagline, phone, email, address, lat, lng, timezone, opening_hours,
   delivery_radius_km, serviceable_pincodes, delivery_fee_paise, free_delivery_above_paise,
-  packaging_fee_paise, gst_percent, min_order_paise, avg_prep_minutes, accepting_orders, announcement
+  packaging_fee_paise, gst_percent, min_order_paise, avg_prep_minutes, accepting_orders
 ) values (
   'Agentic Dish',
   'Crisp dosas, Odia comfort food, served with a smile.',
@@ -34,8 +34,7 @@ insert into public.restaurant_settings (
     "sun": [{"open": "07:00", "close": "23:30"}]
   }'::jsonb,
   6, array['751001','751002','751003','751006','751007','751009','751010','751012','751013','751014','751015','751016','751022','751024'],
-  3000, 49900, 1500, 5, 10000, 20, true,
-  'New: Odia Specials are now available all day! Try our Dahibara Aloodum.'
+  3000, 49900, 1500, 5, 10000, 20, true
 );
 
 -- ---------------------------------------------------------------------------

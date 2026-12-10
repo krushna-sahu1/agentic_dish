@@ -287,7 +287,7 @@ export function CheckoutCard({ data, restaurantName }: { data: CheckoutData; res
         prefill={data.prefill}
         onPaid={() => {
           void refresh();
-          postAssistantNote(`✅ Payment received for ${data.order_number}! The kitchen has your order — ask "where's my food?" anytime to track it.`);
+          postAssistantNote(`Payment received for ${data.order_number}. The kitchen has your order — ask "where's my food?" any time to track it.`);
         }}
       />
     }>

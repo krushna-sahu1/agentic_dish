@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { JarvisStatus, Panel } from "../useJarvis";
 import type { OrbLevels } from "./types";
+import { demoLevels } from "./demo";
 
 const STATUSES: JarvisStatus[] = ["idle", "connecting", "listening", "thinking", "speaking"];
 
@@ -19,14 +20,6 @@ export interface OrbDebugState {
   voice: boolean;
   captions: boolean;
   panel: boolean;
-}
-
-/** Fake speech: syllables at ~4.5 Hz with phrase-level swells and pauses. */
-function fakeVoice(t: number) {
-  const syl = Math.max(0, Math.sin(t * 9)) ** 1.5;
-  const phrase = 0.55 + 0.45 * Math.sin(t * 1.3);
-  const gap = Math.sin(t * 0.37) > -0.55 ? 1 : 0;
-  return syl * phrase * gap;
 }
 
 export const SAMPLE_PANEL: Panel = {
@@ -55,13 +48,7 @@ export function useOrbDebug() {
   const levels = useCallback((): OrbLevels => {
     const s = ref.current;
     if (!s?.voice) return { mic: 0, out: 0, outLow: 0, outHigh: 0 };
-    const v = fakeVoice(performance.now() / 1000);
-    return {
-      mic: s.status === "listening" && !s.muted ? v * 0.55 : 0,
-      out: s.status === "speaking" ? v : 0,
-      outLow: s.status === "speaking" ? v * 0.7 : 0,
-      outHigh: s.status === "speaking" ? v ** 2 * 0.9 : 0,
-    };
+    return demoLevels(s.status, s.muted);
   }, []);
 
   return state ? { state, setState, levels } : null;

@@ -298,7 +298,7 @@ export default function Orb(props: OrbProps) {
   return (
     <Canvas
       className="pointer-events-none"
-      frameloop={visible ? "always" : "never"}
+      frameloop={visible && !props.paused ? "always" : "never"}
       camera={{ position: [0, 0, CAM], fov: 45 }}
       dpr={[1, 1.75]}
       gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}

@@ -116,7 +116,6 @@ export interface Settings {
   min_order_paise: number;
   avg_prep_minutes: number;
   accepting_orders: boolean;
-  announcement: string | null;
 }
 
 export interface Order {

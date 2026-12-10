@@ -169,7 +169,7 @@ export const ownerReadTools: ToolDef[] = [
     schema: z.object({ rating: z.number().int().min(1).max(5).optional(), max_rating: z.number().int().min(1).max(5).optional(), sentiment: z.enum(["positive", "neutral", "negative"]).optional(), ...r, unreplied_only: z.boolean().optional(), limit: z.number().int().min(1).max(50).optional() }),
     handler: async (_c, a) => wrapUntrustedFields({ reviews: await listReviews(a) }),
   }),
-  tool({ name: "get_settings", description: "Current restaurant settings (hours, override, fees, GST, announcement…).", schema: z.object({}), handler: () => getSettingsForOwner() }),
+  tool({ name: "get_settings", description: "Current restaurant settings (hours, override, fees, GST…).", schema: z.object({}), handler: () => getSettingsForOwner() }),
   tool({
     name: "get_customer",
     description: "Look up a customer by name, phone, exact email or order number. Contact info is always masked.",

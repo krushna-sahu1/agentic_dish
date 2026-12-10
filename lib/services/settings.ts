@@ -45,6 +45,5 @@ export async function getRestaurantInfo() {
     packaging_fee_paise: s.packaging_fee_paise,
     gst_percent: s.gst_percent,
     avg_prep_minutes: s.avg_prep_minutes,
-    announcement: s.announcement,
   };
 }

@@ -26,7 +26,7 @@ export function ReviewForm({ orderId, items }: { orderId: string; items: { id: s
           start(async () => {
             const r = await submitReviewAction({ order_id: orderId, rating, comment: comment || undefined, item_id: item || undefined });
             if (!r.ok) return void toast.error(r.error);
-            toast.success("Thanks for your review!");
+            toast.success("Thanks for your review.");
             router.refresh();
           });
         }}

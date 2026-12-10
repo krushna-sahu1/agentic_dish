@@ -15,7 +15,7 @@ const HEADLINE: Record<string, string> = {
   awaiting_payment: "Waiting for your payment.",
   paid: "Sent to the kitchen.",
   accepted: "The kitchen has it.",
-  preparing: "Sizzling on the tawa.",
+  preparing: "Being cooked now.",
   ready: "Ready and waiting.",
   out_for_delivery: "On its way to you.",
   completed: "Enjoy your meal.",

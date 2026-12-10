@@ -1,4 +1,3 @@
-import { Megaphone } from "lucide-react";
 import { getSettings, openStatus } from "@/lib/services/settings";
 import { getMenu } from "@/lib/services/menu";
 import { LazyCustomerChat } from "@/components/chat/LazyCustomerChat";
@@ -6,8 +5,8 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { SetupNotice } from "./SetupNotice";
 
-/** Shared chrome for public, auth and customer pages: header, announcement, footer and the AI host. */
-export async function SiteShell({ children, bleed = false }: { children: React.ReactNode; bleed?: boolean }) {
+/** Shared chrome for public, auth and customer pages: header, footer and the AI host. */
+export async function SiteShell({ children }: { children: React.ReactNode }) {
   let settings;
   // Dish names help the assistant match misheard voice input; a menu failure must not break the shell.
   const names = getMenu()
@@ -24,16 +23,8 @@ export async function SiteShell({ children, bleed = false }: { children: React.R
   const menuItemNames = await names;
   return (
     <>
-      {settings.announcement && (
-        <div className="bg-foreground text-background">
-          <p className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-2 text-center text-xs sm:text-sm">
-            <Megaphone className="size-4 shrink-0 text-saffron" aria-hidden /> {settings.announcement}
-          </p>
-        </div>
-      )}
       <Header statusLabel={label} isOpen={isOpen} />
-      {/* `bleed` pages (the landing page) manage their own full-width sections. */}
-      <main id="main" className={bleed ? "w-full" : "mx-auto w-full max-w-7xl px-4 sm:px-6"}>
+      <main id="main" className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         {children}
       </main>
       <Footer settings={settings} />

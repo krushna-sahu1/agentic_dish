@@ -16,4 +16,6 @@ export interface OrbProps {
   /** A Confirm card (or an email draft) is waiting for the owner's OK. */
   waiting?: boolean;
   error?: boolean;
+  /** Stop rendering (e.g. while scrolled out of view). */
+  paused?: boolean;
 }

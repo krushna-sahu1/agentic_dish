@@ -213,7 +213,7 @@ export function OwnerChat({ role, allowedChanges, greeting }: { role: "owner" | 
               className="h-full"
               labels={{
                 chatInputPlaceholder: role === "owner" ? "e.g. which dish is performing best this week?" : "e.g. accept order 42 and say 20 minutes",
-                welcomeMessageText: "Hi! I'm your restaurant assistant. Every change I suggest needs your Confirm click.",
+                welcomeMessageText: "I'm your restaurant assistant. Every change I suggest waits for your Confirm.",
                 chatDisclaimerText: "Numbers come from your database. Changes apply only after you confirm.",
               }}
             />

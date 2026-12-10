@@ -145,7 +145,7 @@ export const OWNER_CHANGE_SCHEMAS = {
     schema: z.object({ review_id: z.string().min(1), reply: z.string().min(2).max(600) }),
   },
   update_settings: {
-    description: "Change restaurant settings: open/closed override, accepting orders, hours, fees, GST, minimum order, prep time, announcement.",
+    description: "Change restaurant settings: open/closed override, accepting orders, hours, fees, GST, minimum order, prep time.",
     schema: z.object({
       is_open_override: z.enum(["auto", "force_open", "force_closed"]).optional().describe("force_closed = closed today; auto = follow opening hours"),
       accepting_orders: z.boolean().optional(),
@@ -157,7 +157,6 @@ export const OWNER_CHANGE_SCHEMAS = {
       min_order_paise: z.number().int().min(0).max(500000).optional(),
       avg_prep_minutes: z.number().int().min(5).max(120).optional(),
       delivery_radius_km: z.number().min(0).max(50).optional(),
-      announcement: z.string().max(200).nullable().optional(),
       tagline: z.string().max(120).optional(),
       phone: z.string().max(30).optional(),
     }),
