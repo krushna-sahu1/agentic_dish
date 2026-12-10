@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, IndianRupee, Inbox, ReceiptText, Sparkles, Star, Timer, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, AudioLines, IndianRupee, Inbox, ReceiptText, Sparkles, Star, Timer, UtensilsCrossed } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { EmptyState, ErrorState } from "@/components/ui/states";
-import { DashboardPage, PageHeader, Panel, StatCard } from "@/components/owner/Page";
+import { DashboardPage, PageHeader, Panel, StatCard, StatGrid } from "@/components/owner/Page";
 import { OrdersTable } from "@/components/owner/OrdersTable";
 import { RevenueChart } from "@/components/owner/RevenueChart";
 import { AlertCard, Change } from "@/components/owner/OwnerCards";
+import { DishImage } from "@/components/site/DishImage";
 import { requireRole } from "@/lib/auth";
 import { getLiveKpis, getRevenue, getTopItems } from "@/lib/agents/owner/analytics";
 import { listAlerts, listOrders } from "@/lib/services/owner";
+import { getMenu } from "@/lib/services/menu";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { formatINR, formatNumber } from "@/lib/format";
 import { addDays, zonedDateString } from "@/lib/time";
@@ -28,13 +30,14 @@ export default async function OwnerOverviewPage() {
   const isOwner = user.role === "owner";
   const yesterday = addDays(zonedDateString(new Date()), -1);
 
-  const [kpisR, revenueR, topR, recentR, summaryR, alertsR] = await Promise.allSettled([
+  const [kpisR, revenueR, topR, recentR, summaryR, alertsR, menuR] = await Promise.allSettled([
     getLiveKpis(),
     isOwner ? getRevenue({ range: { preset: "last_7_days" }, granularity: "day" }) : Promise.resolve(null),
     getTopItems({ range: { preset: "last_7_days" }, limit: 5, order_by: isOwner ? "revenue" : "qty" }),
     listOrders({ limit: 8 }),
     isOwner ? createAdminClient().from("owner_alerts").select("title, data").eq("dedupe_key", `daily-summary-${yesterday}`).maybeSingle() : Promise.resolve(null),
     listAlerts({ unread_only: true, limit: 12 }),
+    getMenu(),
   ]);
   const kpis = settled(kpisR);
   const revenue = settled(revenueR);
@@ -44,6 +47,7 @@ export default async function OwnerOverviewPage() {
   const attention = (settled(alertsR) ?? []).filter((a) => a.severity !== "info").slice(0, 4);
   const summary = settled(summaryR)?.data as { title: string; data: { lines?: string[] } } | null | undefined;
 
+  const photos = new Map((settled(menuR)?.items ?? []).map((i) => [i.id, i.image_url]));
   const firstName = user.profile?.full_name?.split(" ")[0];
   const maxTop = Math.max(1, ...(top?.items ?? []).map((i) => (isOwner ? i.revenue_paise : i.qty)));
 
@@ -51,7 +55,17 @@ export default async function OwnerOverviewPage() {
     <DashboardPage>
       <PageHeader
         eyebrow={new Date().toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long" })}
-        title={`${greetingFor(new Date())}${firstName ? `, ${firstName}` : ""}.`}
+        title={
+          <>
+            {greetingFor(new Date())}
+            {firstName ? (
+              <>
+                , <span className="text-saffron">{firstName}</span>
+              </>
+            ) : null}
+            .
+          </>
+        }
         description="Here’s how the kitchen is doing today."
         actions={
           <>
@@ -66,7 +80,7 @@ export default async function OwnerOverviewPage() {
       />
 
       {summary && (
-        <details className="group mb-6 rounded-[18px] border border-iris-line bg-iris-soft px-5 py-4 text-sm" open>
+        <details className="group mb-6 rounded-[24px] border border-iris-line bg-iris-soft px-5 py-4 text-sm sm:px-6 sm:py-5" open>
           <summary className="flex cursor-pointer list-none items-center gap-3 font-semibold text-iris-ink [&::-webkit-details-marker]:hidden">
             <span className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-iris text-iris-foreground">
               <Sparkles className="size-4" aria-hidden />
@@ -84,7 +98,7 @@ export default async function OwnerOverviewPage() {
 
       {/* Stat cards */}
       {kpis ? (
-        <div className={cn("grid grid-cols-2 gap-3 sm:gap-4", isOwner ? "lg:grid-cols-4" : "lg:grid-cols-3")} data-testid="stat-cards">
+        <StatGrid className={isOwner ? "lg:grid-cols-4" : "lg:grid-cols-3"} data-testid="stat-cards">
           {isOwner && <StatCard label="Revenue today" value={formatINR(kpis.revenue_today_paise)} icon={IndianRupee} hint={kpis.orders_today ? `Avg ${formatINR(Math.round(kpis.revenue_today_paise / kpis.orders_today))} per order` : "No paid orders yet"} />}
           <StatCard label="Orders today" value={formatNumber(kpis.orders_today)} icon={ReceiptText} hint="Paid and in progress" />
           <StatCard
@@ -103,13 +117,13 @@ export default async function OwnerOverviewPage() {
             }
           />
           <StatCard label="Avg rating" value={kpis.avg_rating_30d ? `${kpis.avg_rating_30d}` : "—"} icon={Star} hint="Last 30 days" />
-        </div>
+        </StatGrid>
       ) : (
         <ErrorState title="Live numbers are unavailable" description="We couldn’t reach the database just now. The rest of the dashboard may still work — refresh in a moment." className="py-8" />
       )}
 
       {attention.length > 0 && (
-        <Panel title="Needs attention" description="Unread alerts that need a person" className="mt-6 border-saffron/40">
+        <Panel title="Needs attention" description="Unread alerts that need a person" className="mt-6 border-saffron/50">
           <div className="px-3 pb-3">
             <AlertCard alerts={attention as never} />
           </div>
@@ -128,7 +142,7 @@ export default async function OwnerOverviewPage() {
               ) : undefined
             }
           >
-            <div className="px-3 pb-4">
+            <div className="px-3 pb-5 sm:px-4">
               {revenue ? (
                 revenue.series.some((s) => s.revenue_paise > 0) ? (
                   <RevenueChart
@@ -151,19 +165,24 @@ export default async function OwnerOverviewPage() {
         <Panel title="Top dishes" description={`Last 7 days · by ${isOwner ? "revenue" : "portions sold"}`} action={<Link href="/owner/menu" className="text-[13px] text-muted-foreground hover:text-foreground hover:underline">Menu →</Link>}>
           {top ? (
             top.items.length ? (
-              <ol className="space-y-4 px-5 pb-5 pt-1">
+              <ol className="space-y-3.5 px-5 pb-6 pt-1 sm:px-6">
                 {top.items.map((i, idx) => {
                   const v = isOwner ? i.revenue_paise : i.qty;
                   return (
-                    <li key={i.menu_item_id}>
-                      <div className="flex items-baseline gap-3 text-sm">
-                        <span className="w-4 font-mono text-xs text-muted-foreground">{idx + 1}</span>
-                        <span className="min-w-0 flex-1 truncate font-medium">{i.name}</span>
-                        <span className="font-mono text-[13px] tabular-nums text-muted-foreground">{isOwner ? formatINR(i.revenue_paise) : `${formatNumber(i.qty)} sold`}</span>
-                      </div>
-                      <div className="ml-7 mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
-                        <div className="h-full rounded-full bg-saffron" style={{ width: `${Math.max(4, (v / maxTop) * 100)}%` }} />
-                      </div>
+                    <li key={i.menu_item_id} className="flex items-center gap-3.5">
+                      <span className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-muted">
+                        <DishImage src={photos.get(i.menu_item_id) ?? null} fallbackHint={i.name} alt="" className="h-full" />
+                        <span className="absolute left-1 top-1 flex size-4 items-center justify-center rounded bg-background/90 font-mono text-[10px] font-semibold">{idx + 1}</span>
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-baseline gap-3 text-sm">
+                          <span className="min-w-0 flex-1 truncate font-medium">{i.name}</span>
+                          <span className="font-mono text-[13px] tabular-nums text-muted-foreground">{isOwner ? formatINR(i.revenue_paise) : `${formatNumber(i.qty)} sold`}</span>
+                        </span>
+                        <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
+                          <span className="block h-full rounded-full bg-saffron" style={{ width: `${Math.max(4, (v / maxTop) * 100)}%` }} />
+                        </span>
+                      </span>
                     </li>
                   );
                 })}
@@ -197,6 +216,35 @@ export default async function OwnerOverviewPage() {
           <ErrorState title="Couldn’t load orders" description="Please refresh the page in a moment." className="mx-5 mb-5" />
         )}
       </Panel>
+
+      {/* Ask, don't dig */}
+      <section aria-labelledby="ask-title" className="mt-6 flex flex-wrap items-end justify-between gap-8 rounded-[28px] bg-foreground px-6 py-10 text-background sm:px-10 sm:py-12">
+        <div className="min-w-0">
+          <h2 id="ask-title" className="font-display text-[2.4rem] leading-[0.95] sm:text-[3.25rem]">
+            Ask, don&apos;t <span className="text-saffron">dig.</span>
+          </h2>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {(isOwner
+              ? ["How did we do this week?", "Which dishes are slow?", "Raise dosa prices by 5%"]
+              : ["What's waiting in the kitchen?", "Mark Idli sold out", "Which orders are late?"]
+            ).map((q) => (
+              <li key={q} className="rounded-full border border-background/20 px-3.5 py-1.5 font-mono text-xs text-background/80">
+                “{q}”
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:min-w-[220px]">
+          <Link href="/owner/assistant" className={buttonVariants({ variant: "iris", size: "lg" })}>
+            <Sparkles /> Open the assistant
+          </Link>
+          {isOwner && (
+            <Link href="/owner/jarvis" className={cn(buttonVariants({ size: "lg", variant: "ghost" }), "border border-background/25 text-background hover:bg-background/10 hover:text-background")}>
+              <AudioLines /> Talk to Jarvis
+            </Link>
+          )}
+        </div>
+      </section>
     </DashboardPage>
   );
 }

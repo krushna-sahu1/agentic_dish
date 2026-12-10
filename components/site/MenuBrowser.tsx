@@ -161,7 +161,7 @@ export function MenuBrowser({ categories, items: initial }: { categories: { slug
               key={c.slug}
               href={`#cat-${c.slug}`}
               className={cn(
-                "inline-flex h-9 items-center whitespace-nowrap rounded-full border px-3.5 text-[13px] font-medium transition-colors",
+                "inline-flex h-9 items-center whitespace-nowrap rounded-full border px-4 text-[13px] font-medium transition-colors",
                 active === c.slug ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground",
               )}
             >
@@ -181,12 +181,14 @@ export function MenuBrowser({ categories, items: initial }: { categories: { slug
         </div>
       ) : (
         grouped.map((g) => (
-          <section key={g.slug} id={`cat-${g.slug}`} data-category-section className="pt-12">
-            <div className="mb-5 flex items-baseline gap-3">
-              <h2 className="font-display text-3xl sm:text-[2.25rem]">{g.name}</h2>
-              <span className="font-mono text-xs text-muted-foreground">{g.items.length} {g.items.length === 1 ? "dish" : "dishes"}</span>
+          <section key={g.slug} id={`cat-${g.slug}`} data-category-section className="scroll-mt-40 pt-14 sm:pt-20">
+            <div className="mb-7 flex items-end justify-between gap-4 border-b pb-5">
+              <h2 className="font-display text-[2.4rem] leading-[0.95] sm:text-[3.25rem]">{g.name}</h2>
+              <span className="pb-1 font-mono text-xs text-muted-foreground">
+                {String(categories.findIndex((c) => c.slug === g.slug) + 1).padStart(2, "0")} · {g.items.length} {g.items.length === 1 ? "dish" : "dishes"}
+              </span>
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
               {g.items.map((i) => (
                 <DishCard key={i.id} item={i} />
               ))}

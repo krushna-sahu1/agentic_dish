@@ -23,7 +23,7 @@ export const BUSINESS = {
     "Our AI host can answer questions about the menu, suggest combos for your group and add dishes to your cart. It never handles your payment: you always pay yourself through Razorpay's secure checkout.",
   ],
   aboutPrompt: { label: "Ask about our Odia specials", message: "Tell me about your Odia specials" },
-  menuDescription: "Dosas, idli, uttapam, rice, Odia specials, snacks, drinks and desserts.",
+  menuDescription: "Dosas, idli and vada, rice, Odia specials, snacks, drinks and desserts.",
   searchPlaceholder: "Search dosa, biryani, chhena poda…",
   chatPlaceholder: "e.g. add one masala dosa",
   /** Starter prompts in the customer chat. */
@@ -37,13 +37,10 @@ export const BUSINESS = {
   searchSynonyms: {
     coffee: ["filter coffee"],
     tea: ["masala chai", "chai"],
-    kheer: ["payasam"],
     prawn: ["chingudi"],
     prawns: ["chingudi"],
     shrimp: ["chingudi"],
     fish: ["machha"],
-    pani: ["gupchup"],
-    puri: ["gupchup"],
     buttermilk: ["neer mor"],
     chaas: ["neer mor"],
     rasgulla: ["rasagola"],
@@ -54,8 +51,8 @@ export const BUSINESS = {
   } as Record<string, string[]>,
   /** Category slugs that play each role when the host builds a combo. */
   comboCategories: {
-    mains: ["dosa", "uttapam", "rice", "odia-specials", "idli-vada"],
-    breakfast: ["dosa", "idli-vada", "uttapam"],
+    mains: ["dosa", "rice", "odia-specials", "idli-vada"],
+    breakfast: ["dosa", "idli-vada"],
     sides: ["snacks"],
     drinks: ["beverages"],
     desserts: ["desserts"],
@@ -64,9 +61,6 @@ export const BUSINESS = {
   coolingPicks: {
     "neer-mor": "Spiced buttermilk cools the palate instantly",
     "curd-rice": "Curd rice is the classic South Indian cool-down",
-    "sweet-lassi": "Creamy lassi soothes chilli burn",
-    "mango-lassi": "Sweet and fruity against the heat",
-    "tender-coconut-water": "Refreshing and mild",
-    "dahi-vada": "Cool curd calms chilli heat",
+    "mango-lassi": "Creamy mango lassi soothes chilli burn",
   } as Record<string, string>,
 } as const;

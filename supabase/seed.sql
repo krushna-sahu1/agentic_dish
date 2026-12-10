@@ -1,5 +1,5 @@
 -- =============================================================================
--- Seed: Agentic Dish — South Indian & Odia kitchen, Bhubaneswar.
+-- Seed: Agentic Dish — South Indian & Odia kitchen, Bhubaneswar. 27 dishes, all with photos.
 -- Demo logins (test-only credentials, see README):
 --   owner@example.com / Owner@12345
 --   staff@example.com / Staff@12345
@@ -41,94 +41,61 @@ insert into public.restaurant_settings (
 -- Categories
 -- ---------------------------------------------------------------------------
 insert into public.categories (name, slug, sort_order) values
-  ('Dosa', 'dosa', 1),
+  ('Dosa & Uttapam', 'dosa', 1),
   ('Idli & Vada', 'idli-vada', 2),
-  ('Uttapam', 'uttapam', 3),
-  ('Rice', 'rice', 4),
-  ('Odia Specials', 'odia-specials', 5),
-  ('Snacks', 'snacks', 6),
-  ('Beverages', 'beverages', 7),
-  ('Desserts', 'desserts', 8);
+  ('Rice & Biryani', 'rice', 3),
+  ('Odia Specials', 'odia-specials', 4),
+  ('Snacks', 'snacks', 5),
+  ('Beverages', 'beverages', 6),
+  ('Desserts', 'desserts', 7);
 
 -- ---------------------------------------------------------------------------
--- Menu items (prices in rupees here, stored as paise)
+-- Menu items (prices in rupees here, stored as paise). Photos live in
+-- public/dishes/photos/<slug>.webp (credits in CREDITS.md next to them).
 -- ---------------------------------------------------------------------------
 insert into public.menu_items (
   category_id, name, slug, description, price_paise, image_url, is_veg, is_vegan, is_jain,
   spice_level, allergens, tags, calories, prep_time_min, portion, stock_qty, low_stock_threshold, sort_order
 )
-select c.id, v.name, v.slug, v.description, v.price * 100, null,
+select c.id, v.name, v.slug, v.description, v.price * 100, '/dishes/photos/' || v.slug || '.webp',
        v.is_veg, v.is_vegan, v.is_jain, v.spice, v.allergens::text[], v.tags::text[],
        v.calories, v.prep, v.portion, v.stock::int, v.low, v.sort
 from (values
-  -- Dosa
-  ('dosa', 'Plain Dosa', 'plain-dosa', 'Thin, golden rice-and-urad crepe served with coconut chutney and sambar.', 90, 'dosa', true, true, false, 1, '{}', '{}', 280, 10, '1 dosa (12 inch)', null, 5, 1),
-  ('dosa', 'Masala Dosa', 'masala-dosa', 'Crisp dosa folded around spiced potato-onion masala. Our all-time favourite.', 120, 'dosa', true, false, false, 2, '{}', '{bestseller}', 380, 12, '1 dosa', null, 5, 2),
-  ('dosa', 'Paneer Masala Dosa', 'paneer-masala-dosa', 'Crisp dosa stuffed with spiced crumbled paneer and potato masala.', 170, 'dosa', true, false, false, 2, '{dairy}', '{bestseller,chef_special}', 480, 14, '1 dosa', null, 5, 3),
-  ('dosa', 'Mysore Masala Dosa', 'mysore-masala-dosa', 'Fiery red garlic chutney smeared inside, filled with potato masala.', 150, 'dosa', true, true, false, 4, '{}', '{bestseller}', 420, 14, '1 dosa', null, 5, 4),
-  ('dosa', 'Ghee Roast Dosa', 'ghee-roast-dosa', 'Paper-thin, extra-crisp dosa roasted in pure ghee.', 150, 'dosa', true, false, true, 1, '{dairy}', '{chef_special}', 400, 12, '1 dosa', null, 5, 5),
-  ('dosa', 'Rava Dosa', 'rava-dosa', 'Lacy semolina dosa with green chilli, ginger and cumin.', 130, 'dosa', true, true, false, 2, '{gluten}', '{}', 330, 15, '1 dosa', null, 5, 6),
-  ('dosa', 'Onion Rava Dosa', 'onion-rava-dosa', 'Lacy semolina dosa loaded with crisp onions and green chillies.', 140, 'dosa', true, true, false, 2, '{gluten}', '{}', 350, 15, '1 dosa', null, 5, 7),
-  ('dosa', 'Cheese Dosa', 'cheese-dosa', 'Golden dosa blanketed with melted cheese. A kids'' favourite.', 160, 'dosa', true, false, true, 1, '{dairy}', '{kids}', 450, 12, '1 dosa', null, 5, 8),
-  ('dosa', 'Set Dosa', 'set-dosa', 'Three soft, spongy dosas with vegetable sagu and chutney.', 110, 'dosa', true, true, false, 1, '{}', '{healthy}', 360, 12, '3 dosas', null, 5, 9),
-  ('dosa', 'Spring Dosa', 'spring-dosa', 'Dosa rolled with schezwan-tossed vegetables. Indo-Chinese fun.', 160, 'dosa', true, true, false, 3, '{soy,gluten}', '{new,kids}', 410, 15, '1 dosa', null, 5, 10),
-  ('dosa', 'Egg Dosa', 'egg-dosa', 'Dosa topped with a beaten egg, black pepper and onions.', 130, 'dosa', false, false, false, 2, '{egg}', '{}', 390, 12, '1 dosa', null, 5, 11),
+  -- Dosa & Uttapam
+  ('dosa', 'Masala Dosa', 'masala-dosa', 'Crisp dosa folded around spiced potato-onion masala, with coconut chutney and sambar.', 120, true, false, false, 2, '{}', '{bestseller}', 380, 12, '1 dosa', null, 5, 1),
+  ('dosa', 'Paneer Masala Dosa', 'paneer-masala-dosa', 'Crisp dosa stuffed with spiced crumbled paneer and potato masala.', 170, true, false, false, 2, '{dairy}', '{chef_special}', 480, 14, '1 dosa', null, 5, 2),
+  ('dosa', 'Mysore Masala Dosa', 'mysore-masala-dosa', 'Red garlic-chilli chutney smeared inside, filled with potato masala.', 150, true, true, false, 4, '{}', '{bestseller}', 420, 14, '1 dosa', null, 5, 3),
+  ('dosa', 'Plain Dosa', 'plain-dosa', 'Thin, golden rice-and-urad crepe with coconut chutney and sambar.', 90, true, true, false, 1, '{}', '{}', 280, 10, '1 dosa (12 inch)', null, 5, 4),
+  ('dosa', 'Onion Uttapam', 'onion-uttapam', 'Soft, thick rice pancakes topped with onion, tomato and green chilli.', 120, true, true, false, 2, '{}', '{healthy}', 340, 14, '3 mini uttapams', null, 5, 5),
   -- Idli & Vada
-  ('idli-vada', 'Idli', 'idli', 'Steamed, cloud-soft rice cakes with chutney and sambar.', 60, 'idli', true, true, false, 1, '{}', '{healthy,kids}', 160, 8, '2 pcs', null, 5, 1),
-  ('idli-vada', 'Ghee Podi Idli', 'ghee-podi-idli', 'Mini idlis tossed in ghee and spicy gunpowder podi.', 100, 'idli', true, false, false, 3, '{dairy,sesame}', '{chef_special}', 320, 10, '14 mini idlis', null, 5, 2),
-  ('idli-vada', 'Medu Vada', 'medu-vada', 'Crisp-outside, fluffy-inside lentil doughnuts.', 70, 'vada', true, true, false, 1, '{}', '{bestseller}', 300, 10, '2 pcs', null, 5, 3),
-  ('idli-vada', 'Sambar Vada', 'sambar-vada', 'Medu vada soaked in hot tiffin sambar.', 85, 'vada', true, true, false, 2, '{}', '{}', 330, 10, '2 pcs', null, 5, 4),
-  ('idli-vada', 'Rasam Vada', 'rasam-vada', 'Medu vada dunked in peppery tomato rasam.', 85, 'vada', true, true, false, 3, '{}', '{}', 300, 10, '2 pcs', null, 5, 5),
-  ('idli-vada', 'Dahi Vada', 'dahi-vada', 'Soft vadas in lightly sweetened curd with mustard tempering.', 90, 'vada', true, false, false, 1, '{dairy}', '{}', 340, 8, '2 pcs', null, 5, 6),
-  ('idli-vada', 'Idli Vada Combo', 'idli-vada-combo', 'Two idlis and one medu vada with chutneys and sambar.', 95, 'idli', true, true, false, 1, '{}', '{bestseller,kids}', 380, 10, '2 idli + 1 vada', null, 5, 7),
-  -- Uttapam
-  ('uttapam', 'Onion Uttapam', 'onion-uttapam', 'Thick, soft rice pancake topped with onions and green chillies.', 120, 'uttapam', true, true, false, 2, '{}', '{}', 340, 14, '1 uttapam', null, 5, 1),
-  ('uttapam', 'Tomato Uttapam', 'tomato-uttapam', 'Thick rice pancake topped with juicy tomatoes and coriander.', 120, 'uttapam', true, true, true, 1, '{}', '{}', 320, 14, '1 uttapam', null, 5, 2),
-  ('uttapam', 'Mixed Veg Uttapam', 'mixed-veg-uttapam', 'Loaded with carrots, capsicum, onion, tomato and coriander.', 140, 'uttapam', true, true, false, 2, '{}', '{healthy}', 360, 15, '1 uttapam', null, 5, 3),
-  ('uttapam', 'Podi Uttapam', 'podi-uttapam', 'Uttapam dusted with spicy gunpowder podi and drizzled with oil.', 130, 'uttapam', true, true, false, 3, '{sesame}', '{}', 370, 14, '1 uttapam', null, 5, 4),
-  ('uttapam', 'Cheese Chilli Uttapam', 'cheese-chilli-uttapam', 'Uttapam with green chillies under a layer of melted cheese.', 160, 'uttapam', true, false, false, 3, '{dairy}', '{new}', 450, 15, '1 uttapam', null, 5, 5),
-  -- Rice
-  ('rice', 'Curd Rice', 'curd-rice', 'Creamy curd rice tempered with mustard, curry leaves and pomegranate. The ultimate cooler.', 110, 'rice', true, false, true, 0, '{dairy}', '{healthy}', 320, 8, '1 bowl', null, 5, 1),
-  ('rice', 'Lemon Rice', 'lemon-rice', 'Tangy turmeric rice with roasted peanuts and curry leaves.', 100, 'rice', true, true, false, 1, '{peanut}', '{}', 340, 8, '1 bowl', null, 5, 2),
-  ('rice', 'Bisi Bele Bath', 'bisi-bele-bath', 'Karnataka-style lentil, rice and vegetable one-pot with ghee and boondi.', 140, 'rice', true, false, false, 2, '{dairy}', '{chef_special}', 450, 10, '1 bowl', null, 5, 3),
-  ('rice', 'Puliyogare', 'puliyogare', 'Tamarind rice with roasted peanuts, sesame and red chillies.', 110, 'rice', true, true, false, 3, '{peanut,sesame}', '{}', 380, 8, '1 bowl', null, 5, 4),
-  ('rice', 'Chicken Biryani', 'chicken-biryani', 'Fragrant seeraga samba rice dum-cooked with spiced chicken.', 280, 'biryani', false, false, false, 3, '{dairy}', '{bestseller}', 720, 20, '1 plate', null, 5, 5),
-  ('rice', 'Veg Biryani', 'veg-biryani', 'Seeraga samba rice dum-cooked with vegetables, mint and cashews.', 220, 'biryani', true, false, false, 2, '{dairy,nuts}', '{}', 600, 18, '1 plate', null, 5, 6),
-  ('rice', 'Chettinad Chicken Curry & Rice', 'chettinad-chicken-rice', 'Bold black-pepper and kalpasi chicken curry with steamed rice.', 300, 'curry', false, false, false, 4, '{}', '{chef_special}', 680, 20, '1 plate', null, 5, 7),
-  ('rice', 'Egg Curry & Rice', 'egg-curry-rice', 'Two boiled eggs in a tangy onion-tomato curry with steamed rice.', 200, 'curry', false, false, false, 3, '{egg}', '{}', 560, 15, '1 plate', null, 5, 8),
+  ('idli-vada', 'Idli', 'idli', 'Steamed, cloud-soft rice cakes with chutney and sambar.', 60, true, true, false, 1, '{}', '{healthy,kids}', 160, 8, '2 pcs', null, 5, 1),
+  ('idli-vada', 'Medu Vada', 'medu-vada', 'Crisp-outside, fluffy-inside lentil doughnuts.', 70, true, true, false, 1, '{}', '{bestseller}', 300, 10, '2 pcs', null, 5, 2),
+  ('idli-vada', 'Idli Vada Combo', 'idli-vada-combo', 'Two idlis and one medu vada with three chutneys and sambar.', 95, true, true, false, 1, '{}', '{kids}', 380, 10, '2 idli + 1 vada', null, 5, 3),
+  -- Rice & Biryani
+  ('rice', 'Chicken Biryani', 'chicken-biryani', 'Seeraga samba rice dum-cooked with spiced chicken, fried onion and cashews.', 280, false, false, false, 3, '{dairy,nuts}', '{bestseller}', 720, 20, '1 plate', null, 5, 1),
+  ('rice', 'Bisi Bele Bath', 'bisi-bele-bath', 'Karnataka-style lentil, rice and vegetable one-pot with ghee and boondi.', 140, true, false, false, 2, '{dairy}', '{chef_special}', 450, 10, '1 bowl', null, 5, 2),
+  ('rice', 'Lemon Rice', 'lemon-rice', 'Tangy turmeric rice with roasted peanuts and curry leaves.', 100, true, true, false, 1, '{peanut}', '{}', 340, 8, '1 bowl', null, 5, 3),
+  ('rice', 'Curd Rice', 'curd-rice', 'Creamy curd rice tempered with mustard and curry leaves, topped with pomegranate.', 110, true, false, true, 0, '{dairy}', '{healthy}', 320, 8, '1 bowl', null, 5, 4),
   -- Odia Specials
-  ('odia-specials', 'Dalma', 'dalma', 'Odisha''s comforting toor dal with raw papaya, pumpkin and banana, finished with ghee.', 120, 'curry', true, false, false, 1, '{dairy}', '{healthy,bestseller}', 280, 10, '1 bowl + rice', null, 5, 1),
-  ('odia-specials', 'Pakhala Bhata', 'pakhala-bhata', 'Fermented water rice with curd and roasted cumin, served with badi chura and fried aloo.', 140, 'rice', true, false, false, 1, '{dairy}', '{healthy}', 350, 8, '1 bowl', null, 5, 2),
-  ('odia-specials', 'Santula', 'santula', 'Lightly spiced mixed-vegetable stew, Odia home style.', 110, 'curry', true, true, false, 1, '{}', '{healthy}', 180, 10, '1 bowl', null, 5, 3),
-  ('odia-specials', 'Aloo Potala Rasa', 'aloo-potala-rasa', 'Pointed gourd and potato in a rich onion-tomato gravy.', 150, 'curry', true, true, false, 2, '{}', '{}', 300, 15, '1 bowl', null, 5, 4),
-  ('odia-specials', 'Dahi Baigana', 'dahi-baigana', 'Fried brinjal in tempered, lightly sweet curd.', 130, 'curry', true, false, false, 1, '{dairy}', '{}', 260, 12, '1 bowl', null, 5, 5),
-  ('odia-specials', 'Machha Besara', 'machha-besara', 'Rohu fish in a pungent mustard-garlic gravy.', 290, 'fish', false, false, false, 3, '{}', '{chef_special}', 420, 20, '2 pcs + gravy', null, 5, 6),
-  ('odia-specials', 'Chingudi Malai Curry', 'chingudi-malai-curry', 'Prawns simmered in coconut milk with gentle spices.', 340, 'fish', false, false, false, 2, '{shellfish}', '{chef_special}', 480, 20, '1 bowl', 6, 5, 7),
-  ('odia-specials', 'Mutton Kasa', 'mutton-kasa', 'Slow-cooked Odia-style mutton — dark, rich and spicy.', 380, 'curry', false, false, false, 4, '{}', '{}', 650, 25, '250 g', 4, 5, 8),
+  ('odia-specials', 'Dalma', 'dalma', 'Toor dal with raw papaya, pumpkin and banana, finished with ghee. Served with rice.', 120, true, false, false, 1, '{dairy}', '{bestseller,healthy}', 280, 10, '1 bowl + rice', null, 5, 1),
+  ('odia-specials', 'Pakhala Bhata', 'pakhala-bhata', 'Fermented water rice with curd and roasted cumin, with badi chura and fried aloo.', 140, true, false, false, 1, '{dairy}', '{healthy}', 350, 8, '1 bowl', null, 5, 2),
+  ('odia-specials', 'Machha Besara', 'machha-besara', 'Rohu fish in a pungent mustard-garlic gravy.', 290, false, false, false, 3, '{}', '{chef_special}', 420, 20, '2 pcs + gravy', null, 5, 3),
+  ('odia-specials', 'Chingudi Malai Curry', 'chingudi-malai-curry', 'Prawns simmered in coconut milk with gentle spices.', 340, false, false, false, 2, '{shellfish}', '{new}', 480, 20, '1 bowl', 6, 5, 4),
+  ('odia-specials', 'Mutton Kasa', 'mutton-kasa', 'Slow-cooked Odia-style mutton: dark, rich and spicy.', 380, false, false, false, 4, '{}', '{}', 650, 25, '250 g', 4, 5, 5),
   -- Snacks
-  ('snacks', 'Mirchi Bajji', 'mirchi-bajji', 'Big green chillies in gram-flour batter, fried crisp.', 70, 'snack', true, true, false, 4, '{}', '{}', 260, 10, '3 pcs', null, 5, 1),
-  ('snacks', 'Onion Pakoda', 'onion-pakoda', 'Crunchy onion fritters with curry leaves.', 80, 'snack', true, true, false, 2, '{}', '{}', 300, 10, '1 plate', null, 5, 2),
-  ('snacks', 'Mysore Bonda', 'mysore-bonda', 'Fluffy, crisp fritters made with yogurt and maida.', 70, 'snack', true, false, false, 1, '{dairy,gluten}', '{kids}', 290, 10, '4 pcs', null, 5, 3),
-  ('snacks', 'Gobi 65', 'gobi-65', 'Crispy cauliflower fried in fiery red masala.', 160, 'snack', true, true, false, 4, '{gluten}', '{bestseller}', 380, 12, '1 plate', null, 5, 4),
-  ('snacks', 'Chicken 65', 'chicken-65', 'Chennai''s famous spicy fried chicken with curry leaves.', 240, 'snack', false, false, false, 4, '{egg}', '{bestseller}', 520, 15, '1 plate', null, 5, 5),
-  ('snacks', 'Gupchup', 'gupchup', 'Odisha''s pani puri — crisp shells with spicy, tangy water and potato-chana.', 60, 'snack', true, true, false, 3, '{gluten}', '{}', 220, 5, '6 pcs', null, 5, 6),
-  ('snacks', 'Dahibara Aloodum', 'dahibara-aloodum', 'Cuttack street favourite — vadas in curd water with spicy aloo dum and ghuguni.', 90, 'snack', true, false, false, 3, '{dairy}', '{chef_special}', 380, 8, '1 bowl', null, 5, 7),
+  ('snacks', 'Gobi 65', 'gobi-65', 'Crispy cauliflower tossed in fiery red masala and curry leaves.', 160, true, true, false, 4, '{gluten}', '{bestseller}', 380, 12, '1 plate', null, 5, 1),
+  ('snacks', 'Chicken 65', 'chicken-65', 'Chennai''s famous spicy fried chicken with curry leaves.', 240, false, false, false, 4, '{egg}', '{}', 520, 15, '1 plate', null, 5, 2),
+  ('snacks', 'Dahibara Aloodum', 'dahibara-aloodum', 'Cuttack street favourite: vadas in curd water with spicy aloo dum, sev and onion.', 90, true, false, false, 3, '{dairy}', '{chef_special}', 380, 8, '1 bowl', null, 5, 3),
   -- Beverages
-  ('beverages', 'Filter Coffee', 'filter-coffee', 'Strong decoction coffee with frothy hot milk, served in a dabara.', 50, 'coffee', true, false, true, 0, '{dairy}', '{bestseller}', 120, 5, '150 ml', null, 5, 1),
-  ('beverages', 'Masala Chai', 'masala-chai', 'Milky tea brewed with ginger, cardamom and spices.', 40, 'coffee', true, false, true, 0, '{dairy}', '{}', 110, 5, '150 ml', null, 5, 2),
-  ('beverages', 'Neer Mor', 'neer-mor', 'Spiced buttermilk with ginger, green chilli and curry leaves. Cools any spice.', 50, 'drink', true, false, false, 1, '{dairy}', '{healthy}', 60, 3, '250 ml', null, 5, 3),
-  ('beverages', 'Sweet Lassi', 'sweet-lassi', 'Thick, chilled sweet yogurt drink.', 80, 'drink', true, false, true, 0, '{dairy}', '{}', 220, 4, '300 ml', null, 5, 4),
-  ('beverages', 'Mango Lassi', 'mango-lassi', 'Alphonso mango blended with yogurt.', 100, 'drink', true, false, true, 0, '{dairy}', '{kids}', 260, 4, '300 ml', null, 5, 5),
-  ('beverages', 'Fresh Lime Soda', 'fresh-lime-soda', 'Sweet, salted or mixed — fizzy and fresh.', 60, 'drink', true, true, true, 0, '{}', '{}', 90, 3, '300 ml', null, 5, 6),
-  ('beverages', 'Tender Coconut Water', 'tender-coconut-water', 'Straight from the coconut, naturally sweet.', 70, 'drink', true, true, true, 0, '{}', '{healthy}', 45, 2, '1 coconut', null, 5, 7),
+  ('beverages', 'Filter Coffee', 'filter-coffee', 'Strong decoction coffee with frothy hot milk, served in a dabara.', 50, true, false, true, 0, '{dairy}', '{bestseller}', 120, 5, '150 ml', null, 5, 1),
+  ('beverages', 'Masala Chai', 'masala-chai', 'Milky tea brewed with ginger, cardamom and spices.', 40, true, false, true, 0, '{dairy}', '{}', 110, 5, '150 ml', null, 5, 2),
+  ('beverages', 'Neer Mor', 'neer-mor', 'Spiced buttermilk with ginger, green chilli and curry leaves. Cools any spice.', 50, true, false, false, 1, '{dairy}', '{healthy}', 60, 3, '250 ml', null, 5, 3),
+  ('beverages', 'Mango Lassi', 'mango-lassi', 'Alphonso mango blended with chilled yogurt.', 100, true, false, true, 0, '{dairy}', '{kids}', 260, 4, '300 ml', null, 5, 4),
   -- Desserts
-  ('desserts', 'Chhena Poda', 'chhena-poda', 'Odisha''s caramelised baked cottage-cheese cake.', 120, 'dessert', true, false, true, 0, '{dairy}', '{chef_special,bestseller}', 340, 5, '1 slice', 10, 5, 1),
-  ('desserts', 'Rasagola', 'rasagola', 'Soft, spongy Odia rasagola in light syrup.', 80, 'dessert', true, false, true, 0, '{dairy}', '{}', 280, 3, '2 pcs', null, 5, 2),
-  ('desserts', 'Rasabali', 'rasabali', 'Fried chhena discs soaked in thickened cardamom milk.', 110, 'dessert', true, false, true, 0, '{dairy}', '{}', 360, 5, '2 pcs', null, 5, 3),
-  ('desserts', 'Payasam', 'payasam', 'Vermicelli kheer with cashews and cardamom.', 90, 'dessert', true, false, true, 0, '{dairy,nuts,gluten}', '{}', 310, 5, '1 bowl', null, 5, 4),
-  ('desserts', 'Kesari Bath', 'kesari-bath', 'Saffron semolina halwa with ghee and cashews.', 80, 'dessert', true, false, true, 0, '{dairy,nuts,gluten}', '{kids}', 330, 5, '1 bowl', null, 5, 5),
-  ('desserts', 'Gulab Jamun', 'gulab-jamun', 'Warm milk dumplings in rose-cardamom syrup.', 80, 'dessert', true, false, true, 0, '{dairy,gluten}', '{kids}', 300, 3, '2 pcs', null, 5, 6)
-) as v(cat, name, slug, description, price, img, is_veg, is_vegan, is_jain, spice, allergens, tags, calories, prep, portion, stock, low, sort)
+  ('desserts', 'Chhena Poda', 'chhena-poda', 'Odisha''s caramelised baked cottage-cheese cake.', 120, true, false, true, 0, '{dairy}', '{bestseller,chef_special}', 340, 5, '1 slice', 10, 5, 1),
+  ('desserts', 'Rasagola', 'rasagola', 'Soft, spongy Odia rasagola in light cardamom syrup.', 80, true, false, true, 0, '{dairy}', '{}', 280, 3, '2 pcs', null, 5, 2),
+  ('desserts', 'Gulab Jamun', 'gulab-jamun', 'Warm milk dumplings in rose-cardamom syrup.', 80, true, false, true, 0, '{dairy,gluten}', '{kids}', 300, 3, '2 pcs', null, 5, 3)
+) as v(cat, name, slug, description, price, is_veg, is_vegan, is_jain, spice, allergens, tags, calories, prep, portion, stock, low, sort)
 join public.categories c on c.slug = v.cat;
 
 -- Variants ------------------------------------------------------------------
@@ -136,9 +103,7 @@ insert into public.item_variants (menu_item_id, name, price_delta_paise, sort_or
 select m.id, v.name, v.delta, v.sort
 from (values
   ('chicken-biryani', 'Full', 0, 1), ('chicken-biryani', 'Half', -10000, 2),
-  ('veg-biryani', 'Full', 0, 1), ('veg-biryani', 'Half', -8000, 2),
   ('filter-coffee', 'Regular', 0, 1), ('filter-coffee', 'Large', 2000, 2),
-  ('sweet-lassi', 'Regular', 0, 1), ('sweet-lassi', 'Large', 3000, 2),
   ('mango-lassi', 'Regular', 0, 1), ('mango-lassi', 'Large', 3000, 2),
   ('idli', '2 pcs', 0, 1), ('idli', '4 pcs', 5000, 2),
   ('medu-vada', '2 pcs', 0, 1), ('medu-vada', '4 pcs', 6000, 2),
@@ -152,7 +117,7 @@ select m.id, a.name, a.price
 from public.menu_items m
 join public.categories c on c.id = m.category_id
 cross join (values ('Extra Chutney', 2000), ('Extra Sambar', 2500), ('Butter', 2000), ('Extra Cheese', 3000)) as a(name, price)
-where c.slug in ('dosa', 'uttapam');
+where c.slug = 'dosa';
 
 insert into public.item_addons (menu_item_id, name, price_paise)
 select m.id, a.name, a.price
@@ -166,13 +131,13 @@ select m.id, a.name, a.price
 from public.menu_items m
 join public.categories c on c.id = m.category_id
 cross join (values ('Papad', 1500), ('Pickle', 1000)) as a(name, price)
-where c.slug in ('rice', 'odia-specials');
+where c.slug in ('rice', 'odia-specials') and m.slug <> 'chicken-biryani';
 
 insert into public.item_addons (menu_item_id, name, price_paise)
 select m.id, a.name, a.price
 from public.menu_items m
-cross join (values ('Raita', 3000), ('Extra Salan', 2500)) as a(name, price)
-where m.slug in ('chicken-biryani', 'veg-biryani');
+cross join (values ('Raita', 3000), ('Extra Salan', 2500), ('Boiled Egg', 2000)) as a(name, price)
+where m.slug = 'chicken-biryani';
 
 -- Pairings ------------------------------------------------------------------
 -- Cooling sides for every spicy dish.
@@ -182,7 +147,7 @@ from public.menu_items m
 cross join (values
   ('neer-mor', 'Cooling spiced buttermilk tames the heat', 9),
   ('curd-rice', 'Curd rice is the classic South Indian cool-down', 8),
-  ('sweet-lassi', 'Creamy lassi soothes chilli burn', 7)
+  ('mango-lassi', 'Creamy lassi soothes chilli burn', 7)
 ) as v(slug, reason, weight)
 join public.menu_items p on p.slug = v.slug
 where m.spice_level >= 3 and m.id <> p.id
@@ -196,20 +161,17 @@ from (values
   ('paneer-masala-dosa', 'filter-coffee', 'Strong coffee cuts through the rich paneer', 9),
   ('paneer-masala-dosa', 'mango-lassi', 'Sweet and fruity with the savoury filling', 6),
   ('plain-dosa', 'medu-vada', 'Dosa + vada = perfect breakfast', 8),
-  ('ghee-roast-dosa', 'filter-coffee', 'Buttery dosa, bold coffee', 8),
+  ('onion-uttapam', 'masala-chai', 'Soft uttapam with a hot cup of chai', 6),
   ('idli', 'medu-vada', 'Soft idli, crisp vada', 8),
   ('idli', 'filter-coffee', 'Breakfast the Chennai way', 8),
+  ('idli-vada-combo', 'filter-coffee', 'Breakfast the Chennai way', 8),
   ('chicken-biryani', 'gulab-jamun', 'A sweet finish after biryani', 6),
-  ('veg-biryani', 'gulab-jamun', 'A sweet finish after biryani', 6),
-  ('dalma', 'dahi-baigana', 'Classic Odia thali partners', 7),
   ('dalma', 'chhena-poda', 'End an Odia meal the Odia way', 7),
   ('pakhala-bhata', 'machha-besara', 'Pakhala with mustard fish is a summer ritual', 8),
-  ('pakhala-bhata', 'dahi-baigana', 'Light, cooling summer combo', 7),
   ('machha-besara', 'pakhala-bhata', 'Pakhala with mustard fish is a summer ritual', 7),
   ('mutton-kasa', 'rasagola', 'Rich mutton, then a light, spongy rasagola', 6),
   ('chhena-poda', 'filter-coffee', 'Caramel cheesecake and coffee', 6),
-  ('gupchup', 'dahibara-aloodum', 'The Odia street-food double', 7),
-  ('set-dosa', 'masala-chai', 'Soft dosas with a hot cup of chai', 6)
+  ('dahibara-aloodum', 'masala-chai', 'The Cuttack evening snack, done right', 6)
 ) as v(a, b, reason, weight)
 join public.menu_items a on a.slug = v.a
 join public.menu_items b on b.slug = v.b
@@ -239,20 +201,18 @@ from (values
   ('masala-dosa', 'Rice', 0.08), ('masala-dosa', 'Urad Dal', 0.03), ('masala-dosa', 'Potato', 0.1), ('masala-dosa', 'Onion', 0.03),
   ('paneer-masala-dosa', 'Rice', 0.08), ('paneer-masala-dosa', 'Urad Dal', 0.03), ('paneer-masala-dosa', 'Paneer', 0.06), ('paneer-masala-dosa', 'Potato', 0.08),
   ('plain-dosa', 'Rice', 0.08), ('plain-dosa', 'Urad Dal', 0.03),
-  ('ghee-roast-dosa', 'Rice', 0.08), ('ghee-roast-dosa', 'Ghee', 0.02),
-  ('cheese-dosa', 'Rice', 0.08), ('cheese-dosa', 'Cheese', 0.04),
+  ('onion-uttapam', 'Rice', 0.08), ('onion-uttapam', 'Onion', 0.05),
   ('idli', 'Rice', 0.06), ('idli', 'Urad Dal', 0.02),
   ('medu-vada', 'Urad Dal', 0.06),
   ('chicken-biryani', 'Chicken', 0.18), ('chicken-biryani', 'Rice', 0.15),
   ('chicken-65', 'Chicken', 0.2),
-  ('chettinad-chicken-rice', 'Chicken', 0.18), ('chettinad-chicken-rice', 'Rice', 0.12),
   ('mutton-kasa', 'Mutton', 0.25),
   ('chingudi-malai-curry', 'Prawns', 0.15),
   ('machha-besara', 'Rohu Fish', 0.2),
   ('filter-coffee', 'Milk', 0.12), ('filter-coffee', 'Coffee Powder', 0.01),
   ('masala-chai', 'Milk', 0.12),
   ('curd-rice', 'Curd', 0.12), ('curd-rice', 'Rice', 0.1),
-  ('chhena-poda', 'Chhena', 0.12), ('rasagola', 'Chhena', 0.08), ('rasabali', 'Chhena', 0.08)
+  ('chhena-poda', 'Chhena', 0.12), ('rasagola', 'Chhena', 0.08)
 ) as v(slug, inv, q)
 join public.menu_items m on m.slug = v.slug
 join public.inventory_items i on i.name = v.inv;
@@ -536,7 +496,7 @@ begin
         item_name := first_item.name_snapshot;
         r := random();
         -- Mutton Kasa / Chicken Biryani on delivery skew negative (cold / oily) so complaints have a theme.
-        if item_name in ('Mutton Kasa', 'Chicken Biryani', 'Chettinad Chicken Curry & Rice') and ot = 'delivery' then
+        if item_name in ('Mutton Kasa', 'Chicken Biryani', 'Chicken 65') and ot = 'delivery' then
           rating := case when r < 0.30 then 5 when r < 0.50 then 4 when r < 0.65 then 3 when r < 0.85 then 2 else 1 end;
         else
           rating := case when r < 0.50 then 5 when r < 0.80 then 4 when r < 0.91 then 3 when r < 0.97 then 2 else 1 end;

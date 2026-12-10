@@ -68,7 +68,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         <h1 className="font-display text-[2.25rem] leading-none sm:text-[2.75rem]">Settings</h1>
         <p className="mt-2 text-sm text-muted-foreground">Hours, fees and ordering. Changes are previewed before they apply.</p>
       </div>
-      <section className="grid gap-4 rounded-[18px] border bg-card p-5 sm:p-6 sm:grid-cols-2">
+      <section className="grid gap-4 rounded-[24px] border bg-card p-5 sm:p-6 sm:grid-cols-2">
         <div>
           <Label htmlFor="override">Open / closed</Label>
           <Select id="override" value={f.is_open_override} onChange={(e) => setF({ ...f, is_open_override: e.target.value as Settings["is_open_override"] })}>
@@ -81,7 +81,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           <input type="checkbox" className="size-4 accent-[var(--primary)]" checked={f.accepting_orders} onChange={(e) => setF({ ...f, accepting_orders: e.target.checked })} /> Accepting online orders
         </label>
       </section>
-      <section className="grid gap-4 rounded-[18px] border bg-card p-5 sm:p-6 sm:grid-cols-3">
+      <section className="grid gap-4 rounded-[24px] border bg-card p-5 sm:p-6 sm:grid-cols-3">
         {num("delivery_fee", "Delivery fee (₹)")}
         {num("free_delivery_above", "Free delivery above (₹)")}
         {num("packaging_fee", "Packaging fee (₹)")}
@@ -90,7 +90,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         {num("avg_prep_minutes", "Avg prep (min)")}
         {num("delivery_radius_km", "Delivery radius (km)", "0.5")}
       </section>
-      <section className="rounded-[18px] border bg-card p-5 sm:p-6">
+      <section className="rounded-[24px] border bg-card p-5 sm:p-6">
         <h2 className="mb-2 text-sm font-semibold">Opening hours <span className="font-normal text-muted-foreground">(e.g. 07:00-15:30, 17:30-23:00; empty = closed)</span></h2>
         <div className="grid gap-2 sm:grid-cols-2">
           {DAYS.map((d) => (

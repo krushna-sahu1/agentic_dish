@@ -16,7 +16,7 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center rounded-[18px] border border-dashed border-input bg-card/60 px-6 py-12 text-center", className)}>
+    <div className={cn("flex flex-col items-center justify-center rounded-[24px] border border-dashed border-input bg-card/60 px-6 py-12 text-center", className)}>
       {Icon && (
         <span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-muted text-foreground">
           <Icon className="size-5" aria-hidden />
@@ -42,7 +42,7 @@ export function ErrorState({
   className?: string;
 }) {
   return (
-    <div role="alert" className={cn("flex flex-col items-center justify-center rounded-[18px] border border-destructive/25 bg-destructive/5 px-6 py-12 text-center", className)}>
+    <div role="alert" className={cn("flex flex-col items-center justify-center rounded-[24px] border border-destructive/25 bg-destructive/5 px-6 py-12 text-center", className)}>
       <span className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
         <AlertTriangle className="size-5" aria-hidden />
       </span>

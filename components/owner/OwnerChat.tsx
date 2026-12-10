@@ -203,7 +203,7 @@ export function OwnerChat({ role, allowedChanges, greeting }: { role: "owner" | 
             </Button>
           </div>
           {greeting && (
-            <details className="mb-3 rounded-[18px] border border-iris-line bg-iris-soft px-4 py-3 text-sm" open>
+            <details className="mb-3 rounded-[24px] border border-iris-line bg-iris-soft px-4 py-3 text-sm" open>
               <summary className="cursor-pointer font-semibold text-iris-ink">{greeting.title}</summary>
               <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-iris-ink/90">{greeting.lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
             </details>

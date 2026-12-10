@@ -28,7 +28,7 @@ describe("views", () => {
   it("the service role still reads them in full (menu stats + reviewer names)", async () => {
     await db.exec("set role service_role");
     const s = await rows<{ n: number; sold: number }>(`select count(*)::int n, sum(sold_30d)::int sold from menu_item_stats`);
-    expect(s[0].n).toBeGreaterThanOrEqual(40);
+    expect(s[0].n).toBe(27);
     expect(s[0].sold).toBeGreaterThan(0);
     const r = await rows<{ n: number }>(`select count(*)::int n from public_reviews where reviewer_name is not null`);
     expect(r[0].n).toBeGreaterThan(100);

@@ -93,7 +93,7 @@ export function MenuManager({ items, inventory, categories, role }: { items: Men
         }
       />
 
-      <section className="overflow-hidden rounded-[18px] border bg-card" aria-label="Dishes">
+      <section className="overflow-hidden rounded-[24px] border bg-card" aria-label="Dishes">
         <div className="flex flex-wrap items-center gap-2 p-4">
           <div className="relative min-w-48 flex-1 sm:max-w-72">
             <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />

@@ -34,8 +34,8 @@ describe("seed", () => {
       (select count(*)::int from coupons) coupons, (select count(*)::int from tables) tables,
       (select count(*)::int from profiles where role='owner') owners, (select count(*)::int from profiles where role='staff') staff,
       (select (max(created_at)::date - min(created_at)::date)::int from orders) span_days, (select count(*)::int from reviews) reviews`);
-    expect(c!.items).toBeGreaterThanOrEqual(40);
-    expect(c!.cats).toBe(8);
+    expect(c!.items).toBe(27);
+    expect(c!.cats).toBe(7);
     expect(c!.coupons).toBe(5);
     expect(c!.tables).toBe(6);
     expect([c!.owners, c!.staff]).toEqual([1, 1]);

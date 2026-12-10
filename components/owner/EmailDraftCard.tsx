@@ -16,7 +16,7 @@ export type EmailOutcome = { status: "sent" | "failed" | "cancelled"; sent?: num
 
 const S = {
   chat: {
-    card: "my-2 w-full max-w-xl rounded-[18px] border bg-card p-4 text-card-foreground shadow-sm",
+    card: "my-2 w-full max-w-xl rounded-[24px] border bg-card p-4 text-card-foreground shadow-sm",
     label: "text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground",
     muted: "text-muted-foreground",
     box: "rounded-xl border bg-background/60 p-3",

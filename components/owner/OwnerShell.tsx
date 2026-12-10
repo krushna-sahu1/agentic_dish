@@ -112,7 +112,7 @@ export function OwnerShell({ role, name, children }: { role: "owner" | "staff"; 
         <AlertsBellIcon count={unread.length} />
       </Button>
       {bellOpen && (
-        <div className="absolute right-0 z-50 mt-2 max-h-[70vh] w-[min(92vw,380px)] animate-rise overflow-auto rounded-[18px] border bg-popover p-2 shadow-[0_24px_48px_-20px_rgb(20_19_15/0.35)]">
+        <div className="absolute right-0 z-50 mt-2 max-h-[70vh] w-[min(92vw,380px)] animate-rise overflow-auto rounded-[24px] border bg-popover p-2 shadow-[0_24px_48px_-20px_rgb(20_19_15/0.35)]">
           <div className="flex items-center justify-between px-2 py-1">
             <p className="text-sm font-semibold">Alerts</p>
             <Button
@@ -218,7 +218,7 @@ export function OwnerShell({ role, name, children }: { role: "owner" | "staff"; 
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-card px-3 sm:px-6 lg:h-16">
+        <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-background px-3 sm:px-6 lg:h-16 lg:px-10">
           <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation" onClick={() => setNavOpen(true)}>
             <MenuIcon />
           </Button>

@@ -31,7 +31,7 @@ export function DishCard({ item, compact = false, priority = false }: { item: Di
       data-testid="dish-card"
       data-dish={item.slug}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-[18px] border bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-[0_24px_48px_-28px_rgb(20_19_15/0.35)]",
+        "group flex flex-col overflow-hidden rounded-[24px] border bg-card transition-[border-color,box-shadow] duration-300 hover:border-foreground/20 hover:shadow-[0_28px_56px_-32px_rgb(20_19_15/0.4)]",
         !item.available && "opacity-80",
       )}
     >
@@ -47,15 +47,15 @@ export function DishCard({ item, compact = false, priority = false }: { item: Di
           <span className="absolute inset-0 flex items-center justify-center bg-black/50 font-mono text-xs uppercase tracking-[0.16em] text-white">Sold out</span>
         )}
         {item.tags[0] && item.available && (
-          <span className="absolute left-2.5 top-2.5 rounded-full bg-card/95 px-2.5 py-1 text-[11px] font-medium shadow-sm backdrop-blur">
+          <span className="absolute left-3 top-3 rounded-full bg-background/95 px-2.5 py-1 text-[11px] font-medium shadow-sm backdrop-blur">
             {TAG_LABEL[item.tags[0]] ?? item.tags[0]}
           </span>
         )}
       </Link>
-      <div className="flex flex-1 flex-col gap-1.5 p-3.5 sm:p-4">
+      <div className="flex flex-1 flex-col gap-1.5 p-3.5 sm:p-5">
         <div className="flex items-start gap-2">
           <VegMark veg={item.is_veg} className="mt-[3px]" />
-          <h3 className="flex-1 text-[15px] font-semibold leading-snug tracking-[-0.01em]">
+          <h3 className="flex-1 text-[15px] font-semibold leading-snug tracking-[-0.01em] sm:text-base">
             <Link href={`/menu/${item.slug}`} className="underline-offset-4 hover:underline">
               {item.name}
             </Link>
@@ -72,8 +72,8 @@ export function DishCard({ item, compact = false, priority = false }: { item: Di
             ) : null}
           </div>
         )}
-        <div className="mt-auto flex items-center justify-between gap-2 pt-2.5">
-          <span className="text-[17px] font-semibold tabular-nums">{formatINR(item.price_paise)}</span>
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+          <span className="font-display text-xl tabular-nums sm:text-[1.4rem]">{formatINR(item.price_paise)}</span>
           <AddToCartButton item={item} size="sm" className="h-9 px-4" />
         </div>
       </div>

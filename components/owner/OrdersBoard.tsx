@@ -63,7 +63,7 @@ export function OrdersBoard({ initial }: { initial: { active: OwnerOrderView[]; 
         {COLUMNS.map((col) => {
           const orders = data.active.filter((o) => o.status === col.status).sort((a, b) => a.created_at.localeCompare(b.created_at));
           return (
-            <section key={col.status} aria-label={col.title} className={cn("flex min-h-0 flex-col rounded-[18px] border p-3", col.status === "paid" ? "border-iris-line bg-iris-soft" : "border-transparent bg-muted/70")}>
+            <section key={col.status} aria-label={col.title} className={cn("flex min-h-0 flex-col rounded-[24px] border p-3", col.status === "paid" ? "border-iris-line bg-iris-soft" : "border-transparent bg-muted/70")}>
               <h2 className="mb-3 flex items-center gap-2 px-1 text-sm font-semibold">
                 <span className={cn("size-2 rounded-full", col.dot)} aria-hidden />
                 <span className="flex-1">{col.title}</span>
@@ -120,7 +120,7 @@ export function OrdersBoard({ initial }: { initial: { active: OwnerOrderView[]; 
         })}
       </div>
       {data.recent.length > 0 && (
-        <details className="mt-3 rounded-[18px] border bg-card px-4 py-3 text-sm">
+        <details className="mt-3 rounded-[24px] border bg-card px-4 py-3 text-sm">
           <summary className="cursor-pointer font-medium">Done today ({data.recent.length})</summary>
           <ul className="mt-1 grid gap-1 text-xs text-muted-foreground sm:grid-cols-2 lg:grid-cols-3">
             {data.recent.map((o) => <li key={o.id}><Link className="hover:underline" href={`/owner/orders/${o.id}`}>{o.order_number}</Link> · {STATUS_LABEL[o.status]} · {formatINR(o.total_paise)}</li>)}

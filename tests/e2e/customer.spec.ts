@@ -31,7 +31,7 @@ test.describe("customer agent", () => {
     const cards = panel.getByTestId("mini-dish");
     await expect(cards.first()).toBeVisible();
     expect(await cards.count()).toBeGreaterThan(2);
-    await expect(panel.getByTestId("dish-carousel").first()).toContainText(/Mysore Masala Dosa|Gobi 65|Mirchi Bajji|Chettinad/);
+    await expect(panel.getByTestId("dish-carousel").first()).toContainText(/Mysore Masala Dosa|Gobi 65|Chicken 65|Mutton Kasa/);
   });
 
   test("3. what goes well with spicy food? → cooling pairings with Add buttons", async ({ page }) => {

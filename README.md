@@ -32,7 +32,7 @@ app/api/owner/report                           CSV / PDF reports
 lib/business.ts  every word that describes this business: name, cuisine, city, chat examples, search synonyms
 lib/services/*   the single service layer used by BOTH the manual UI (server actions) and agent tools
 lib/agents/*     tools, prompts, guard, runtime, mock model
-supabase/        migrations (schema, RLS, analytics RPCs) + seed (59 dishes, 90 days of orders)
+supabase/        migrations (schema, RLS, analytics RPCs) + seed (27 dishes with photos, 90 days of orders)
 ```
 
 **Same state, two paths.** Cart, orders, reservations, favourites and owner changes all go through
