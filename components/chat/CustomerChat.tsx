@@ -317,7 +317,7 @@ export function CustomerChat({
               <span className="chat-welcome__badge" aria-hidden>
                 <Sparkles />
               </span>
-              <h2 className="chat-welcome__title">I&apos;m the {restaurantName} host.</h2>
+              <h2 className="chat-welcome__title">Hi! I&apos;m the {restaurantName} host.</h2>
               <p className="chat-welcome__sub">Ask me about dishes, or tell me what to add to your cart.</p>
               <ul className="chat-welcome__cards">
                 {CHAT_SUGGESTIONS.map((s) => (
@@ -362,6 +362,7 @@ export function CustomerChat({
             role="dialog"
             aria-modal="false"
             aria-label={`${restaurantName} AI assistant`}
+            data-theme="ai"
             data-open={open ? "true" : "false"}
             data-testid="chat-panel"
             className="chat-panel"
@@ -413,7 +414,7 @@ export function CustomerChat({
                   welcomeScreen={welcomeScreen}
                   labels={{
                     chatInputPlaceholder: BUSINESS.chatPlaceholder,
-                    welcomeMessageText: `I'm the ${restaurantName} host. Ask me about dishes, or tell me what to add to your cart.`,
+                    welcomeMessageText: `Hi! I'm the ${restaurantName} host. Ask me about dishes, or tell me what to add to your cart.`,
                     chatDisclaimerText: "AI can make mistakes. Prices are always calculated by our server. Only you can pay.",
                   }}
                 />

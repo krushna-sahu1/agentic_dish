@@ -194,16 +194,16 @@ export function OwnerChat({ role, allowedChanges, greeting }: { role: "owner" | 
                 <span className="flex size-10 items-center justify-center rounded-[12px] bg-iris text-iris-foreground">
                   <Sparkles className="size-5" aria-hidden />
                 </span>
-                <h1 className="font-display text-[2.5rem] leading-[0.95] sm:text-[3.25rem]">AI assistant</h1>
+                <h1 className="font-display text-[2.25rem] leading-none sm:text-[2.75rem]">AI assistant</h1>
               </div>
-              <p className="mt-3 text-[15px] text-muted-foreground">Reads every number. Changes nothing without your Confirm click.</p>
+              <p className="mt-3 text-sm text-muted-foreground">Reads every number. Changes nothing without your Confirm click.</p>
             </div>
             <Button variant="outline" size="sm" onClick={async () => { await newConversationAction("owner"); setResetKey((k) => k + 1); }}>
               <RotateCcw /> New chat
             </Button>
           </div>
           {greeting && (
-            <details className="mb-3 rounded-[24px] border border-iris-line bg-iris-soft px-4 py-3 text-sm" open>
+            <details className="mb-3 rounded-[18px] border border-iris-line bg-iris-soft px-4 py-3 text-sm" open>
               <summary className="cursor-pointer font-semibold text-iris-ink">{greeting.title}</summary>
               <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-iris-ink/90">{greeting.lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
             </details>
@@ -213,7 +213,7 @@ export function OwnerChat({ role, allowedChanges, greeting }: { role: "owner" | 
               className="h-full"
               labels={{
                 chatInputPlaceholder: role === "owner" ? "e.g. which dish is performing best this week?" : "e.g. accept order 42 and say 20 minutes",
-                welcomeMessageText: "I'm your restaurant assistant. Every change I suggest waits for your Confirm.",
+                welcomeMessageText: "Hi! I'm your restaurant assistant. Every change I suggest needs your Confirm click.",
                 chatDisclaimerText: "Numbers come from your database. Changes apply only after you confirm.",
               }}
             />
