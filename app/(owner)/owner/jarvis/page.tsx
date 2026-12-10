@@ -7,7 +7,7 @@ export const metadata = { title: "Jarvis" };
 
 /** Edge-to-edge on phones so env(safe-area-inset-*) works inside the voice UI. */
 export const viewport: Viewport = {
-  themeColor: "#0b120f",
+  themeColor: "#0b0a09",
   colorScheme: "dark",
   viewportFit: "cover",
 };

@@ -1,7 +1,8 @@
 /**
  * Browser audio for Jarvis: mic capture → 16 kHz linear16 frames, and gapless
  * playback of Deepgram's raw 24 kHz linear16 reply audio. Both sides expose an
- * AnalyserNode-backed level (0..1) that drives the orb.
+ * AnalyserNode-backed level (0..1) and low/high band energy that drive the orb.
+ * Values are raw per-frame readings; the orb smooths them with an envelope.
  */
 
 const WORKLET = `
@@ -43,6 +44,29 @@ function rms(analyser: AnalyserNode, buf: Float32Array<ArrayBuffer>): number {
   return Math.min(1, Math.sqrt(s / buf.length) * 5);
 }
 
+export interface Bands {
+  /** Body of the voice (~80–500 Hz), 0..1. */
+  low: number;
+  /** Consonants and brightness (~2–6 kHz), 0..1. */
+  high: number;
+}
+
+const SILENT: Bands = { low: 0, high: 0 };
+
+/** Average spectral energy in two speech bands. */
+function bands(analyser: AnalyserNode, buf: Uint8Array<ArrayBuffer>): Bands {
+  analyser.getByteFrequencyData(buf);
+  const hz = analyser.context.sampleRate / analyser.fftSize;
+  const avg = (from: number, to: number) => {
+    const a = Math.max(1, Math.floor(from / hz));
+    const b = Math.min(buf.length - 1, Math.ceil(to / hz));
+    let s = 0;
+    for (let i = a; i <= b; i++) s += buf[i];
+    return b >= a ? s / ((b - a + 1) * 255) : 0;
+  };
+  return { low: Math.min(1, avg(80, 500) * 1.4), high: Math.min(1, avg(2000, 6000) * 2.2) };
+}
+
 export class MicCapture {
   private stream: MediaStream | null = null;
   private node: AudioWorkletNode | null = null;
@@ -50,6 +74,7 @@ export class MicCapture {
   private sink: GainNode | null = null;
   private analyser: AnalyserNode;
   private buf = new Float32Array(512);
+  private freq = new Uint8Array(256);
   muted = false;
 
   constructor(
@@ -86,6 +111,10 @@ export class MicCapture {
     return this.muted || !this.stream ? 0 : rms(this.analyser, this.buf);
   }
 
+  bands(): Bands {
+    return this.muted || !this.stream ? SILENT : bands(this.analyser, this.freq);
+  }
+
   stop() {
     this.node?.port.close();
     this.node?.disconnect();
@@ -102,6 +131,7 @@ export class PcmPlayer {
   private out: GainNode;
   private analyser: AnalyserNode;
   private buf = new Float32Array(512);
+  private freq = new Uint8Array(256);
   private nextTime = 0;
   private sources = new Set<AudioBufferSourceNode>();
   private carry: Uint8Array | null = null;
@@ -173,5 +203,9 @@ export class PcmPlayer {
 
   level() {
     return this.sources.size ? rms(this.analyser, this.buf) : 0;
+  }
+
+  bands(): Bands {
+    return this.sources.size ? bands(this.analyser, this.freq) : SILENT;
   }
 }

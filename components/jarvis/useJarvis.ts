@@ -11,6 +11,7 @@ import { toolToPanel, type PanelSpec } from "@/lib/jarvis/panels";
 import type { EmailDraftView } from "@/lib/bulk-email/schema";
 import type { EmailOutcome } from "@/components/owner/EmailDraftCard";
 import { MicCapture, PcmPlayer } from "./audio";
+import type { OrbLevels } from "./orb/types";
 
 export type JarvisStatus = "idle" | "connecting" | "listening" | "thinking" | "speaking";
 export type JarvisError = { kind: "mic" | "connection" | "config" | "auth"; message: string };
@@ -95,7 +96,11 @@ export function useJarvis() {
   const s = useRef<Session>(fresh());
 
   /** Live 0..1 audio levels for the orb (read every frame, no re-render). */
-  const levels = useCallback(() => ({ mic: s.current.mic?.level() ?? 0, out: s.current.player?.level() ?? 0 }), []);
+  const levels = useCallback((): OrbLevels => {
+    const { mic, player } = s.current;
+    const outBands = player?.bands() ?? { low: 0, high: 0 };
+    return { mic: mic?.level() ?? 0, out: player?.level() ?? 0, outLow: outBands.low, outHigh: outBands.high };
+  }, []);
 
   const addCaption = (role: Caption["role"], text: string) =>
     setCaptions((c) => [...c, { id: uid(), role, text }].slice(-MAX_CAPTIONS));
