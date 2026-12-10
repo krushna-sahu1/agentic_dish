@@ -16,7 +16,7 @@ export function ReviewForm({ orderId, items }: { orderId: string; items: { id: s
   const [item, setItem] = useState(items[0]?.id ?? "");
   const [pending, start] = useTransition();
   return (
-    <section className="rounded-xl border bg-card p-4">
+    <section className="rounded-[24px] border bg-card p-6">
       <h2 className="font-semibold">How was your food?</h2>
       <form
         className="mt-3 space-y-3"

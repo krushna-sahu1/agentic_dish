@@ -6,25 +6,23 @@
  */
 export const BRAND = {
   name: "Agentic Dish",
-  tagline: "South Indian and Odia kitchen with an AI host that takes your order.",
-  description: "Crisp dosas, Odia comfort food and an AI host that takes your order. Delivery, pickup or dine-in in Bhubaneswar.",
+  tagline: "A South Indian kitchen with an AI host that takes your order.",
+  description: "Crisp dosas, Chettinad curries and an AI host that takes your order. Delivery, pickup or dine-in in Bengaluru.",
 } as const;
 
 export const BUSINESS = {
   /** Used in page titles and the AI host's introduction. */
-  cuisine: "South Indian & Odia",
-  city: "Bhubaneswar",
+  cuisine: "South Indian",
+  city: "Bengaluru",
   /** UTC offset the AI must use in datetimes, and how it names the zone. */
   utcOffset: "+05:30",
   zoneName: "IST",
-  about: [
-    "We started as a tiny tiffin counter in Saheed Nagar, grinding our own dosa batter every night. Today our kitchen brings together two food cultures we love: the crisp dosas, idlis and filter coffee of South India, and the comforting Odia home food (dalma, pakhala, chhena poda) that Bhubaneswar grew up on.",
-    "Everything is made fresh each day. We mark allergens on every dish, cook with less oil on request, and are happy to make most dishes milder, or spicier.",
-    "Our AI host can answer questions about the menu, suggest combos for your group and add dishes to your cart. It never handles your payment: you always pay yourself through Razorpay's secure checkout.",
-  ],
-  aboutPrompt: { label: "Ask about our Odia specials", message: "Tell me about your Odia specials" },
-  menuDescription: "Dosas, idli and vada, rice, Odia specials, snacks, drinks and desserts.",
-  searchPlaceholder: "Search dosa, biryani, chhena poda…",
+  /** The About page's opening paragraph. */
+  story:
+    "We started as a small tiffin counter in Indiranagar, grinding our own dosa batter every night. Today the kitchen cooks across the South: crisp dosas and filter coffee, Chettinad pepper curries, Kerala fish curry and appam with stew.",
+  aboutPrompt: { label: "Ask about our curries", message: "Tell me about your curries" },
+  menuDescription: "Dosas, idli and vada, rice, curries, snacks, drinks and desserts.",
+  searchPlaceholder: "Search dosa, biryani, appam…",
   chatPlaceholder: "e.g. add one masala dosa",
   /** Starter prompts in the customer chat. */
   chatSuggestions: [
@@ -37,21 +35,17 @@ export const BUSINESS = {
   searchSynonyms: {
     coffee: ["filter coffee"],
     tea: ["masala chai", "chai"],
-    prawn: ["chingudi"],
-    prawns: ["chingudi"],
-    shrimp: ["chingudi"],
-    fish: ["machha"],
+    shrimp: ["prawn"],
+    kheer: ["payasam"],
     buttermilk: ["neer mor"],
     chaas: ["neer mor"],
-    rasgulla: ["rasagola"],
-    dal: ["dalma"],
     sweet: ["desserts"],
     drink: ["beverages"],
     drinks: ["beverages"],
   } as Record<string, string[]>,
   /** Category slugs that play each role when the host builds a combo. */
   comboCategories: {
-    mains: ["dosa", "rice", "odia-specials", "idli-vada"],
+    mains: ["dosa", "rice", "curries", "idli-vada"],
     breakfast: ["dosa", "idli-vada"],
     sides: ["snacks"],
     drinks: ["beverages"],

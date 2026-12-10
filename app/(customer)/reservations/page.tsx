@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accent, PageIntro } from "@/components/site/PageIntro";
 import { ReservationsClient } from "@/components/site/ReservationsClient";
 import { requireUser } from "@/lib/auth";
 import { listMyReservations } from "@/lib/services/account";
@@ -11,7 +12,7 @@ export default async function ReservationsPage() {
   const reservations = await listMyReservations(user.userId);
   return (
     <div className="mx-auto max-w-3xl pb-10 pt-10 sm:pt-14">
-      <h1 className="mb-8 font-display text-[2.6rem] leading-[1] sm:text-6xl">Book a table</h1>
+      <PageIntro eyebrow="Reservations" title={<>Book a <Accent>table.</Accent></>} description="Pick a time and party size, or ask our host to book it for you." />
       <ReservationsClient reservations={reservations} />
     </div>
   );

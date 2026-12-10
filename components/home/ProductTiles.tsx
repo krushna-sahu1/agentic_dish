@@ -78,7 +78,7 @@ function LiveBoard() {
 const BARS: [string, number][] = [
   ["Masala Dosa", 100],
   ["Chicken Biryani", 72],
-  ["Mutton Kasa", 55],
+  ["Chettinad Chicken", 55],
   ["Filter Coffee", 41],
 ];
 
@@ -97,7 +97,7 @@ function Answer() {
           </li>
         ))}
       </ul>
-      <p className="text-sm">Masala Dosa leads. Mutton Kasa is growing fastest.</p>
+      <p className="text-sm">Masala Dosa leads. Chettinad Chicken is growing fastest.</p>
     </div>
   );
 }

@@ -19,8 +19,8 @@ async function newOrder(rzp: string, total = 23100) {
      values (next_order_number(), $1, 'pickup', 20000, $2, $3) returning id`,
     [CUSTOMER, total, rzp],
   );
-  const item = await one<{ id: string; stock_qty: number }>(`select id, stock_qty from menu_items where slug = 'chhena-poda'`);
-  await db.query(`insert into order_items (order_id, menu_item_id, name_snapshot, unit_price_paise, qty, line_total_paise) values ($1, $2, 'Chhena Poda', 12000, 2, 24000)`, [r!.id, item!.id]);
+  const item = await one<{ id: string; stock_qty: number }>(`select id, stock_qty from menu_items where slug = 'mysore-pak'`);
+  await db.query(`insert into order_items (order_id, menu_item_id, name_snapshot, unit_price_paise, qty, line_total_paise) values ($1, $2, 'Mysore Pak', 9000, 2, 24000)`, [r!.id, item!.id]);
   return r!.id;
 }
 
@@ -34,7 +34,7 @@ describe("seed", () => {
       (select count(*)::int from coupons) coupons, (select count(*)::int from tables) tables,
       (select count(*)::int from profiles where role='owner') owners, (select count(*)::int from profiles where role='staff') staff,
       (select (max(created_at)::date - min(created_at)::date)::int from orders) span_days, (select count(*)::int from reviews) reviews`);
-    expect(c!.items).toBe(27);
+    expect(c!.items).toBe(25);
     expect(c!.cats).toBe(7);
     expect(c!.coupons).toBe(5);
     expect(c!.tables).toBe(6);
@@ -59,7 +59,7 @@ describe("payment safety (database)", () => {
   });
 
   it("the webhook RPC marks paid exactly once, decrements stock, logs the timeline", async () => {
-    const before = await one<{ stock_qty: number }>(`select stock_qty from menu_items where slug='chhena-poda'`);
+    const before = await one<{ stock_qty: number }>(`select stock_qty from menu_items where slug='mysore-pak'`);
     const id = await newOrder("order_it_2");
     const r1 = await one<{ r: { ok: boolean; duplicate?: boolean } }>(`select mark_order_paid('order_it_2', 'pay_it_2', 23100, 'upi', '{}'::jsonb) r`);
     const r2 = await one<{ r: { ok: boolean; duplicate?: boolean } }>(`select mark_order_paid('order_it_2', 'pay_it_2', 23100, 'upi', '{}'::jsonb) r`);
@@ -68,7 +68,7 @@ describe("payment safety (database)", () => {
     expect(r2!.r).toMatchObject({ ok: true, duplicate: true });
     const o = await one<{ status: string; paid_at: string }>(`select status, paid_at from orders where id=$1`, [id]);
     expect(o!.status).toBe("paid");
-    const after = await one<{ stock_qty: number }>(`select stock_qty from menu_items where slug='chhena-poda'`);
+    const after = await one<{ stock_qty: number }>(`select stock_qty from menu_items where slug='mysore-pak'`);
     expect(after!.stock_qty).toBe(before!.stock_qty - 2);
     const pays = await one<{ n: number }>(`select count(*)::int n from payments where razorpay_payment_id='pay_it_2'`);
     expect(pays!.n).toBe(1);

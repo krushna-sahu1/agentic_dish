@@ -8,14 +8,16 @@ export default function NotFound() {
       <Link href="/" aria-label="Home">
         <Logo />
       </Link>
-      <p className="mt-16 font-display text-8xl leading-none text-primary">404</p>
-      <h1 className="mt-4 font-display text-4xl">This page isn&apos;t on the menu.</h1>
-      <p className="mt-2 max-w-sm text-muted-foreground">The link may be broken or the page may have moved.</p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <Link href="/" className={buttonVariants()}>
+      <p className="eyebrow mt-20">Error 404</p>
+      <h1 className="mt-5 max-w-2xl text-balance font-display text-[3.2rem] leading-[0.92] sm:text-[4.75rem]">
+        This page isn&apos;t <span className="text-saffron">on the menu.</span>
+      </h1>
+      <p className="mt-5 max-w-sm text-lg text-muted-foreground">The link may be broken or the page may have moved.</p>
+      <div className="mt-9 flex flex-wrap justify-center gap-3">
+        <Link href="/" className={buttonVariants({ size: "lg" })}>
           Back home
         </Link>
-        <Link href="/menu" className={buttonVariants({ variant: "outline" })}>
+        <Link href="/menu" className={buttonVariants({ variant: "outline", size: "lg" })}>
           Browse the menu
         </Link>
       </div>

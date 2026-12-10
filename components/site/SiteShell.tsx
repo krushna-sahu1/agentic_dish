@@ -27,7 +27,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <main id="main" className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         {children}
       </main>
-      <Footer settings={settings} />
+      <Footer />
       <LazyCustomerChat restaurantName={settings.name} isOpen={isOpen} statusLabel={label} menuItemNames={menuItemNames} />
     </>
   );

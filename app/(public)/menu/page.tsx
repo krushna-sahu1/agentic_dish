@@ -57,10 +57,10 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
             {menu.items.length} dishes · {menu.categories.length} sections · cooked to order
           </p>
           <h1 className="mt-5 text-balance font-display text-[3.2rem] leading-[0.92] sm:text-[4.75rem] lg:text-[5.25rem]">
-            Crisp dosas. Odia <span className="text-saffron">comfort.</span>
+            Crisp dosas. Fiery <span className="text-saffron">curries.</span>
           </h1>
           <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed text-muted-foreground">
-            South Indian breakfasts and Bhubaneswar home cooking, made when you order. Add dishes yourself, or ask our host to put a meal together.
+            South Indian breakfasts and slow-cooked curries, made when you order. Add dishes yourself, or ask our host to put a meal together.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#dishes" className={buttonVariants({ size: "lg" })}>

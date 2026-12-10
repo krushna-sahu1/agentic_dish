@@ -63,10 +63,11 @@ export function SettingsForm({ settings }: { settings: Settings }) {
   );
 
   return (
-    <form onSubmit={submit} className="mx-auto w-full max-w-4xl space-y-6 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
-      <div>
-        <h1 className="font-display text-[2.25rem] leading-none sm:text-[2.75rem]">Settings</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Hours, fees and ordering. Changes are previewed before they apply.</p>
+    <form onSubmit={submit} className="mx-auto w-full max-w-4xl space-y-6 px-4 py-7 sm:px-6 lg:px-10 lg:py-10">
+      <div className="pb-3">
+        <p className="eyebrow mb-3">Restaurant</p>
+        <h1 className="font-display text-[2.5rem] leading-[0.95] sm:text-[3.25rem]">Settings</h1>
+        <p className="mt-3 text-[15px] text-muted-foreground">Hours, fees and ordering. Changes are previewed before they apply.</p>
       </div>
       <section className="grid gap-4 rounded-[24px] border bg-card p-5 sm:p-6 sm:grid-cols-2">
         <div>
@@ -91,7 +92,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         {num("delivery_radius_km", "Delivery radius (km)", "0.5")}
       </section>
       <section className="rounded-[24px] border bg-card p-5 sm:p-6">
-        <h2 className="mb-2 text-sm font-semibold">Opening hours <span className="font-normal text-muted-foreground">(e.g. 07:00-15:30, 17:30-23:00; empty = closed)</span></h2>
+        <h2 className="mb-3 font-display text-[1.6rem] leading-tight">Opening hours <span className="block font-sans text-[13px] font-normal text-muted-foreground">(e.g. 07:00-15:30, 17:30-23:00; empty = closed)</span></h2>
         <div className="grid gap-2 sm:grid-cols-2">
           {DAYS.map((d) => (
             <label key={d} className="flex items-center gap-2 text-sm">

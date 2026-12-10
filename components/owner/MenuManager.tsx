@@ -221,7 +221,7 @@ export function MenuManager({ items, inventory, categories, role }: { items: Men
           </ul>
         )}
       </section>
-      {isOwner && <p className="-mt-6 text-xs text-iris-ink">Tip: the AI assistant can do bulk edits — &ldquo;increase all dosa prices by 10%&rdquo; or &ldquo;set pairings for dalma&rdquo;.</p>}
+      {isOwner && <p className="-mt-6 text-xs text-iris-ink">Tip: the AI assistant can do bulk edits — &ldquo;increase all dosa prices by 10%&rdquo; or &ldquo;set pairings for appam&rdquo;.</p>}
 
       <section aria-labelledby="inventory">
         <div className="mb-4 flex items-end justify-between">

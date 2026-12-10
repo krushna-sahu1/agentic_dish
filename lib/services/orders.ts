@@ -232,12 +232,12 @@ export async function getOrderForUser(userId: string, orderRef?: string | null):
 export async function listMyOrders(userId: string, limit = 10) {
   const { data } = await db()
     .from("orders")
-    .select("id, order_number, status, order_type, total_paise, created_at, order_items(name_snapshot, qty)")
+    .select("id, order_number, status, order_type, total_paise, created_at, order_items(menu_item_id, name_snapshot, qty)")
     .eq("user_id", userId)
     .order("created_at", { ascending: false })
     .limit(Math.min(limit, 50));
   return (data ?? []) as (Pick<Order, "id" | "order_number" | "status" | "order_type" | "total_paise" | "created_at"> & {
-    order_items: { name_snapshot: string; qty: number }[];
+    order_items: { menu_item_id: string | null; name_snapshot: string; qty: number }[];
   })[];
 }
 

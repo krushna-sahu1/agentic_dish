@@ -46,7 +46,7 @@ describe("email_audience", () => {
   it("specific addresses: lower-cased, de-duplicated, names filled in for customers", async () => {
     const r = await audience("emails", `, p_emails => array['Customer@Example.com', 'customer@example.com', 'friend@elsewhere.in']`);
     expect(r).toEqual([
-      { user_id: "33333333-3333-4333-8333-333333333333", email: "customer@example.com", full_name: "Ananya Das" },
+      { user_id: "33333333-3333-4333-8333-333333333333", email: "customer@example.com", full_name: "Ananya Iyer" },
       { user_id: null, email: "friend@elsewhere.in", full_name: null },
     ]);
   });

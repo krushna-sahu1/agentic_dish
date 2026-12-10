@@ -59,7 +59,7 @@ export function OrderTracker({ orderId, orderType, initialStatus, initialEta, in
   const showEta = eta && !terminal && !["completed", "awaiting_payment"].includes(status);
 
   return (
-    <section className="overflow-hidden rounded-[28px] border bg-card" aria-live="polite">
+    <section className="overflow-hidden rounded-[24px] border bg-card" aria-live="polite">
       <div className="bg-[#14130f] p-6 text-[#f4f3ef] sm:p-8 dark:bg-muted">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
@@ -98,7 +98,7 @@ export function OrderTracker({ orderId, orderType, initialStatus, initialEta, in
         )}
       </div>
       <div className="p-6 sm:p-8">
-        <h2 className="text-base font-semibold">What&apos;s happened</h2>
+        <h2 className="font-display text-[1.6rem] leading-tight">What&apos;s happened</h2>
         <ol className="mt-5 space-y-4">
           {(terminal ? events.map((e) => e.status) : flow).map((s, i) => {
             const ev = [...events].reverse().find((e) => e.status === s);

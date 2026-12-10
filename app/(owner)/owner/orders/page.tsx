@@ -23,7 +23,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
   const view = sp.view === "board" ? "board" : "table";
 
   const tabs = (
-    <div className="inline-flex rounded-xl border bg-muted p-1 text-sm" role="tablist" aria-label="Orders view">
+    <div className="inline-flex rounded-full border bg-card p-1 text-sm" role="tablist" aria-label="Orders view">
       {[
         ["table", "All orders", "/owner/orders"],
         ["board", "Live board", "/owner/orders?view=board"],
@@ -33,7 +33,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Searc
           href={href}
           role="tab"
           aria-selected={view === key}
-          className={cn("flex h-9 items-center rounded-[9px] px-4 transition-colors", view === key ? "bg-card font-medium shadow-[0_1px_2px_rgb(20_19_15/0.08)]" : "text-muted-foreground hover:text-foreground")}
+          className={cn("flex h-9 items-center rounded-full px-4 transition-colors", view === key ? "bg-primary font-medium text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
         >
           {label}
         </Link>

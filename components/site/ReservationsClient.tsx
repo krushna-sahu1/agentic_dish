@@ -44,7 +44,7 @@ export function ReservationsClient({ reservations }: { reservations: Reservation
   return (
     <div className="space-y-8">
       <form
-        className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-3"
+        className="grid gap-3 rounded-[24px] border bg-card p-5 sm:grid-cols-3 sm:p-6"
         onSubmit={(e) => {
           e.preventDefault();
           doCheck();
@@ -89,11 +89,11 @@ export function ReservationsClient({ reservations }: { reservations: Reservation
       </form>
 
       <section>
-        <h2 className="mb-2 font-semibold">Upcoming</h2>
+        <h2 className="mb-4 font-display text-[1.6rem] leading-tight">Upcoming</h2>
         {upcoming.length === 0 ? <p className="text-sm text-muted-foreground">No upcoming reservations.</p> : (
           <ul className="space-y-2">
             {upcoming.map((r) => (
-              <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card p-3 text-sm">
+              <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-[20px] border bg-card p-4 text-sm">
                 <span>{formatDateTime(r.reserved_for)} · {r.party_size} guests{r.table_number ? ` · Table ${r.table_number}` : ""}</span>
                 <span className="flex items-center gap-2">
                   <Badge variant="success">{r.status}</Badge>
@@ -122,7 +122,7 @@ export function ReservationsClient({ reservations }: { reservations: Reservation
       </section>
       {past.length > 0 && (
         <section>
-          <h2 className="mb-2 font-semibold">Past & cancelled</h2>
+          <h2 className="mb-4 font-display text-[1.6rem] leading-tight">Past & cancelled</h2>
           <ul className="space-y-1 text-sm text-muted-foreground">
             {past.map((r) => (
               <li key={r.id}>{formatDateTime(r.reserved_for)} · {r.party_size} guests · {r.status}</li>

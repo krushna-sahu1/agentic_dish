@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Accent, PageIntro } from "@/components/site/PageIntro";
 import { CheckoutClient } from "@/components/site/CheckoutClient";
 import { AddressForm } from "@/components/site/AddressForm";
 import { requireUser } from "@/lib/auth";
@@ -24,11 +25,9 @@ export default async function CheckoutPage() {
   return (
     <div className="grid gap-6 pb-10 pt-10 sm:pt-14 lg:grid-cols-[1fr_400px] lg:gap-8">
       <div className="space-y-4">
-        <p className="eyebrow">Step 2 of 2 · Pay</p>
-        <h1 className="font-display text-[2.6rem] leading-[1] sm:text-6xl">Almost there.</h1>
-        <p className="text-[15px] text-muted-foreground">Check the details. Nothing is charged until you press Pay.</p>
+        <PageIntro className="!mb-6" eyebrow="Step 2 of 2 · Pay" title={<>Almost <Accent>there.</Accent></>} description="Check the details. Nothing is charged until you press Pay." />
         {!v.ok && (
-          <div className="space-y-1 rounded-xl border border-destructive/40 bg-destructive/5 p-4 text-sm" role="alert">
+          <div className="space-y-1 rounded-[24px] border border-destructive/40 bg-destructive/5 p-5 text-sm" role="alert">
             {v.errors.map((e, i) => (
               <p key={i} className="flex gap-2"><AlertTriangle className="size-4 shrink-0 text-destructive" /> {e}</p>
             ))}

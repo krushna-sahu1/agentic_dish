@@ -22,13 +22,13 @@ describe("payment amount mismatch", () => {
     const [{ id }] = await rows<{ id: string }>(`insert into orders (order_number, user_id, order_type, subtotal_paise, total_paise, razorpay_order_id)
       values ('ORD-MISMATCH-1', '${CUSTOMER}', 'pickup', 12000, 12000, 'order_mm') returning id`);
     await db.exec(`insert into order_items (order_id, menu_item_id, name_snapshot, unit_price_paise, qty, line_total_paise)
-      select '${id}', id, name, 12000, 1, 12000 from menu_items where slug = 'chhena-poda'`);
-    const before = (await rows<{ stock_qty: number }>(`select stock_qty from menu_items where slug = 'chhena-poda'`))[0].stock_qty;
+      select '${id}', id, name, 12000, 1, 12000 from menu_items where slug = 'mysore-pak'`);
+    const before = (await rows<{ stock_qty: number }>(`select stock_qty from menu_items where slug = 'mysore-pak'`))[0].stock_qty;
 
     const r = await rows<{ r: { ok: boolean; reason: string } }>(`select mark_order_paid('order_mm', 'pay_mm', 100, 'upi', '{}'::jsonb) r`);
     expect(r[0].r).toMatchObject({ ok: false, reason: "amount_mismatch" });
     expect((await rows(`select status, paid_at from orders where id = '${id}'`))[0]).toEqual({ status: "awaiting_payment", paid_at: null });
-    expect((await rows<{ stock_qty: number }>(`select stock_qty from menu_items where slug = 'chhena-poda'`))[0].stock_qty).toBe(before);
+    expect((await rows<{ stock_qty: number }>(`select stock_qty from menu_items where slug = 'mysore-pak'`))[0].stock_qty).toBe(before);
     expect((await rows<{ n: number }>(`select count(*)::int n from payments where razorpay_payment_id = 'pay_mm' and status = 'captured'`))[0].n).toBe(1);
     expect((await rows<{ n: number }>(`select count(*)::int n from owner_alerts where type = 'payment_mismatch' and data ->> 'order_id' = '${id}'`))[0].n).toBe(1);
 

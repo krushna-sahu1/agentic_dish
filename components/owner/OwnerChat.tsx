@@ -194,9 +194,9 @@ export function OwnerChat({ role, allowedChanges, greeting }: { role: "owner" | 
                 <span className="flex size-10 items-center justify-center rounded-[12px] bg-iris text-iris-foreground">
                   <Sparkles className="size-5" aria-hidden />
                 </span>
-                <h1 className="font-display text-[2.25rem] leading-none sm:text-[2.75rem]">AI assistant</h1>
+                <h1 className="font-display text-[2.5rem] leading-[0.95] sm:text-[3.25rem]">AI assistant</h1>
               </div>
-              <p className="mt-3 text-sm text-muted-foreground">Reads every number. Changes nothing without your Confirm click.</p>
+              <p className="mt-3 text-[15px] text-muted-foreground">Reads every number. Changes nothing without your Confirm click.</p>
             </div>
             <Button variant="outline" size="sm" onClick={async () => { await newConversationAction("owner"); setResetKey((k) => k + 1); }}>
               <RotateCcw /> New chat

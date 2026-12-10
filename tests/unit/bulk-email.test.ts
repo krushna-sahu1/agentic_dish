@@ -76,7 +76,7 @@ vi.mock("@/lib/supabase/admin", () => {
 });
 vi.mock("@/lib/services/settings", async (orig) => ({
   ...(await orig<object>()),
-  getSettings: async () => ({ name: "Agentic Dish", address: "12 Janpath, Bhubaneswar", phone: null, email: "hello@agenticdish.example" }),
+  getSettings: async () => ({ name: "Agentic Dish", address: "42 12th Main, Bengaluru", phone: null, email: "hello@agenticdish.example" }),
 }));
 vi.mock("@/lib/services/menu", async (orig) => ({ ...(await orig<object>()), resolveItem: async () => ({ id: "dish-1", name: "Masala Dosa" }) }));
 

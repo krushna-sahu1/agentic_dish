@@ -69,7 +69,7 @@ export function CartPageClient({ addresses, coupons, tables }: { addresses: Addr
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]" aria-busy="true" aria-label="Loading your cart">
         <div className="space-y-3">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="flex gap-4 rounded-2xl border bg-card p-4">
+            <div key={i} className="flex gap-4 rounded-[24px] border bg-card p-4">
               <Skeleton className="size-24 shrink-0" />
               <div className="flex-1 space-y-3">
                 <Skeleton className="h-4 w-1/2" />
@@ -78,7 +78,7 @@ export function CartPageClient({ addresses, coupons, tables }: { addresses: Addr
             </div>
           ))}
         </div>
-        <Skeleton className="h-80 rounded-2xl" />
+        <Skeleton className="h-80 rounded-[24px]" />
       </div>
     ) : (
       <ErrorState title="We couldn’t load your cart" description="This is usually a brief connection hiccup. Your items are safe — try again in a moment.">
@@ -103,7 +103,7 @@ export function CartPageClient({ addresses, coupons, tables }: { addresses: Addr
   return (
     <div className={cn("grid items-start gap-8 transition-opacity lg:grid-cols-[1fr_380px]", pending && "opacity-70")} aria-busy={pending}>
       <div className="space-y-3">
-        <Link href="/checkout" className="flex items-center justify-between rounded-2xl bg-foreground px-5 py-3.5 text-sm text-background lg:hidden">
+        <Link href="/checkout" className="flex items-center justify-between rounded-[18px] bg-foreground px-5 py-3.5 text-sm text-background lg:hidden">
           <span>
             Total <span className="font-semibold tabular-nums">{formatINR(t.totalPaise)}</span>
           </span>
@@ -117,7 +117,7 @@ export function CartPageClient({ addresses, coupons, tables }: { addresses: Addr
         {cart.lines.map((l) => (
           <Card key={l.id} data-testid="cart-line" className={cn(!l.available && "border-destructive/40")}>
             <CardContent className="flex gap-4 p-3 sm:p-4">
-              <DishImage src={l.image_url} fallbackHint={l.name} alt="" className="size-20 shrink-0 rounded-xl sm:size-24" />
+              <DishImage src={l.image_url} fallbackHint={l.name} alt="" className="size-24 shrink-0 rounded-[18px] sm:size-28" />
               <div className="min-w-0 flex-1 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <p className="flex items-center gap-2 font-medium">

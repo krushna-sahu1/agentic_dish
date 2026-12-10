@@ -64,14 +64,14 @@ export function OrdersBoard({ initial }: { initial: { active: OwnerOrderView[]; 
           const orders = data.active.filter((o) => o.status === col.status).sort((a, b) => a.created_at.localeCompare(b.created_at));
           return (
             <section key={col.status} aria-label={col.title} className={cn("flex min-h-0 flex-col rounded-[24px] border p-3", col.status === "paid" ? "border-iris-line bg-iris-soft" : "border-transparent bg-muted/70")}>
-              <h2 className="mb-3 flex items-center gap-2 px-1 text-sm font-semibold">
+              <h2 className="mb-3 flex items-center gap-2 px-1.5 pt-1 text-[15px] font-semibold">
                 <span className={cn("size-2 rounded-full", col.dot)} aria-hidden />
                 <span className="flex-1">{col.title}</span>
                 <span className="rounded-md border bg-card px-2 py-0.5 font-mono text-xs tabular-nums">{orders.length}</span>
               </h2>
               <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto">
                 {orders.map((o) => (
-                  <article key={o.id} data-testid="board-order" data-order={o.order_number} className={cn("animate-rise rounded-[14px] border bg-card p-3.5 text-sm", col.status === "paid" && "border-iris shadow-[0_0_0_3px_color-mix(in_oklab,var(--iris)_14%,transparent)]")}>
+                  <article key={o.id} data-testid="board-order" data-order={o.order_number} className={cn("animate-rise rounded-[18px] border bg-card p-4 text-sm", col.status === "paid" && "border-iris shadow-[0_0_0_3px_color-mix(in_oklab,var(--iris)_14%,transparent)]")}>
                     <div className="flex items-center justify-between">
                       <Link href={`/owner/orders/${o.id}`} className="font-mono text-base font-semibold hover:underline">#{o.order_number.split("-").pop()}</Link>
                       <span className={cn("flex items-center gap-1 font-mono text-xs", o.minutes_in_status > 20 ? "font-semibold text-destructive" : "text-muted-foreground")}>

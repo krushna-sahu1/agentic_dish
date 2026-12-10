@@ -1,5 +1,5 @@
 -- =============================================================================
--- Seed: Agentic Dish — South Indian & Odia kitchen, Bhubaneswar. 27 dishes, all with photos.
+-- Seed: Agentic Dish — South Indian kitchen, Indiranagar, Bengaluru. 25 dishes, all with photos.
 -- Demo logins (test-only credentials, see README):
 --   owner@example.com / Owner@12345
 --   staff@example.com / Staff@12345
@@ -19,11 +19,11 @@ insert into public.restaurant_settings (
   packaging_fee_paise, gst_percent, min_order_paise, avg_prep_minutes, accepting_orders
 ) values (
   'Agentic Dish',
-  'Crisp dosas, Odia comfort food, served with a smile.',
-  '+91 674 255 0142',
+  'Crisp dosas and slow-cooked curries, served with a smile.',
+  '+91 80 4718 0142',
   'hello@agenticdish.example',
-  'Plot 42, Saheed Nagar, Bhubaneswar, Odisha 751007',
-  20.2906, 85.8446, 'Asia/Kolkata',
+  '42, 12th Main, HAL 2nd Stage, Indiranagar, Bengaluru 560038',
+  12.9719, 77.6412, 'Asia/Kolkata',
   '{
     "mon": [{"open": "07:00", "close": "15:30"}, {"open": "17:30", "close": "23:00"}],
     "tue": [{"open": "07:00", "close": "15:30"}, {"open": "17:30", "close": "23:00"}],
@@ -33,7 +33,7 @@ insert into public.restaurant_settings (
     "sat": [{"open": "07:00", "close": "23:30"}],
     "sun": [{"open": "07:00", "close": "23:30"}]
   }'::jsonb,
-  6, array['751001','751002','751003','751006','751007','751009','751010','751012','751013','751014','751015','751016','751022','751024'],
+  6, array['560001','560008','560017','560025','560034','560037','560038','560047','560066','560071','560075','560093','560095','560102'],
   3000, 49900, 1500, 5, 10000, 20, true
 );
 
@@ -44,7 +44,7 @@ insert into public.categories (name, slug, sort_order) values
   ('Dosa & Uttapam', 'dosa', 1),
   ('Idli & Vada', 'idli-vada', 2),
   ('Rice & Biryani', 'rice', 3),
-  ('Odia Specials', 'odia-specials', 4),
+  ('Curries', 'curries', 4),
   ('Snacks', 'snacks', 5),
   ('Beverages', 'beverages', 6),
   ('Desserts', 'desserts', 7);
@@ -76,24 +76,22 @@ from (values
   ('rice', 'Bisi Bele Bath', 'bisi-bele-bath', 'Karnataka-style lentil, rice and vegetable one-pot with ghee and boondi.', 140, true, false, false, 2, '{dairy}', '{chef_special}', 450, 10, '1 bowl', null, 5, 2),
   ('rice', 'Lemon Rice', 'lemon-rice', 'Tangy turmeric rice with roasted peanuts and curry leaves.', 100, true, true, false, 1, '{peanut}', '{}', 340, 8, '1 bowl', null, 5, 3),
   ('rice', 'Curd Rice', 'curd-rice', 'Creamy curd rice tempered with mustard and curry leaves, topped with pomegranate.', 110, true, false, true, 0, '{dairy}', '{healthy}', 320, 8, '1 bowl', null, 5, 4),
-  -- Odia Specials
-  ('odia-specials', 'Dalma', 'dalma', 'Toor dal with raw papaya, pumpkin and banana, finished with ghee. Served with rice.', 120, true, false, false, 1, '{dairy}', '{bestseller,healthy}', 280, 10, '1 bowl + rice', null, 5, 1),
-  ('odia-specials', 'Pakhala Bhata', 'pakhala-bhata', 'Fermented water rice with curd and roasted cumin, with badi chura and fried aloo.', 140, true, false, false, 1, '{dairy}', '{healthy}', 350, 8, '1 bowl', null, 5, 2),
-  ('odia-specials', 'Machha Besara', 'machha-besara', 'Rohu fish in a pungent mustard-garlic gravy.', 290, false, false, false, 3, '{}', '{chef_special}', 420, 20, '2 pcs + gravy', null, 5, 3),
-  ('odia-specials', 'Chingudi Malai Curry', 'chingudi-malai-curry', 'Prawns simmered in coconut milk with gentle spices.', 340, false, false, false, 2, '{shellfish}', '{new}', 480, 20, '1 bowl', 6, 5, 4),
-  ('odia-specials', 'Mutton Kasa', 'mutton-kasa', 'Slow-cooked Odia-style mutton: dark, rich and spicy.', 380, false, false, false, 4, '{}', '{}', 650, 25, '250 g', 4, 5, 5),
+  -- Curries
+  ('curries', 'Chettinad Chicken', 'chettinad-chicken', 'Chicken in a roasted black-pepper and kalpasi masala, with two flaky parottas.', 300, false, false, false, 4, '{gluten}', '{bestseller,chef_special}', 680, 20, '1 bowl + 2 parottas', null, 5, 1),
+  ('curries', 'Kerala Fish Curry', 'kerala-fish-curry', 'Seer fish simmered in coconut milk with kokum and curry leaves. Served with rice.', 320, false, false, false, 3, '{}', '{chef_special}', 520, 20, '1 bowl + rice', null, 5, 2),
+  ('curries', 'Appam & Veg Stew', 'appam-stew', 'Lacy, soft-centred appams with a mild coconut-milk vegetable stew.', 180, true, true, false, 1, '{}', '{healthy}', 420, 15, '2 appams + stew', null, 5, 3),
+  ('curries', 'Prawn Pepper Fry', 'prawn-pepper-fry', 'Prawns tossed with crushed black pepper, onion and curry leaves.', 360, false, false, false, 3, '{shellfish}', '{new}', 440, 18, '1 plate', 4, 5, 4),
   -- Snacks
   ('snacks', 'Gobi 65', 'gobi-65', 'Crispy cauliflower tossed in fiery red masala and curry leaves.', 160, true, true, false, 4, '{gluten}', '{bestseller}', 380, 12, '1 plate', null, 5, 1),
   ('snacks', 'Chicken 65', 'chicken-65', 'Chennai''s famous spicy fried chicken with curry leaves.', 240, false, false, false, 4, '{egg}', '{}', 520, 15, '1 plate', null, 5, 2),
-  ('snacks', 'Dahibara Aloodum', 'dahibara-aloodum', 'Cuttack street favourite: vadas in curd water with spicy aloo dum, sev and onion.', 90, true, false, false, 3, '{dairy}', '{chef_special}', 380, 8, '1 bowl', null, 5, 3),
   -- Beverages
   ('beverages', 'Filter Coffee', 'filter-coffee', 'Strong decoction coffee with frothy hot milk, served in a dabara.', 50, true, false, true, 0, '{dairy}', '{bestseller}', 120, 5, '150 ml', null, 5, 1),
   ('beverages', 'Masala Chai', 'masala-chai', 'Milky tea brewed with ginger, cardamom and spices.', 40, true, false, true, 0, '{dairy}', '{}', 110, 5, '150 ml', null, 5, 2),
   ('beverages', 'Neer Mor', 'neer-mor', 'Spiced buttermilk with ginger, green chilli and curry leaves. Cools any spice.', 50, true, false, false, 1, '{dairy}', '{healthy}', 60, 3, '250 ml', null, 5, 3),
   ('beverages', 'Mango Lassi', 'mango-lassi', 'Alphonso mango blended with chilled yogurt.', 100, true, false, true, 0, '{dairy}', '{kids}', 260, 4, '300 ml', null, 5, 4),
   -- Desserts
-  ('desserts', 'Chhena Poda', 'chhena-poda', 'Odisha''s caramelised baked cottage-cheese cake.', 120, true, false, true, 0, '{dairy}', '{bestseller,chef_special}', 340, 5, '1 slice', 10, 5, 1),
-  ('desserts', 'Rasagola', 'rasagola', 'Soft, spongy Odia rasagola in light cardamom syrup.', 80, true, false, true, 0, '{dairy}', '{}', 280, 3, '2 pcs', null, 5, 2),
+  ('desserts', 'Mysore Pak', 'mysore-pak', 'Ghee-rich gram-flour fudge that melts in the mouth.', 90, true, false, true, 0, '{dairy}', '{bestseller,chef_special}', 340, 2, '2 pcs', 10, 5, 1),
+  ('desserts', 'Payasam', 'payasam', 'Vermicelli kheer with cashews, raisins and cardamom.', 90, true, false, true, 0, '{dairy,nuts,gluten}', '{}', 310, 5, '1 bowl', null, 5, 2),
   ('desserts', 'Gulab Jamun', 'gulab-jamun', 'Warm milk dumplings in rose-cardamom syrup.', 80, true, false, true, 0, '{dairy,gluten}', '{kids}', 300, 3, '2 pcs', null, 5, 3)
 ) as v(cat, name, slug, description, price, is_veg, is_vegan, is_jain, spice, allergens, tags, calories, prep, portion, stock, low, sort)
 join public.categories c on c.slug = v.cat;
@@ -107,7 +105,7 @@ from (values
   ('mango-lassi', 'Regular', 0, 1), ('mango-lassi', 'Large', 3000, 2),
   ('idli', '2 pcs', 0, 1), ('idli', '4 pcs', 5000, 2),
   ('medu-vada', '2 pcs', 0, 1), ('medu-vada', '4 pcs', 6000, 2),
-  ('mutton-kasa', 'Regular (250 g)', 0, 1), ('mutton-kasa', 'Large (400 g)', 15000, 2)
+  ('chettinad-chicken', 'Regular', 0, 1), ('chettinad-chicken', 'Family (serves 3)', 30000, 2)
 ) as v(slug, name, delta, sort)
 join public.menu_items m on m.slug = v.slug;
 
@@ -131,7 +129,7 @@ select m.id, a.name, a.price
 from public.menu_items m
 join public.categories c on c.id = m.category_id
 cross join (values ('Papad', 1500), ('Pickle', 1000)) as a(name, price)
-where c.slug in ('rice', 'odia-specials') and m.slug <> 'chicken-biryani';
+where c.slug in ('rice', 'curries') and m.slug <> 'chicken-biryani';
 
 insert into public.item_addons (menu_item_id, name, price_paise)
 select m.id, a.name, a.price
@@ -166,12 +164,11 @@ from (values
   ('idli', 'filter-coffee', 'Breakfast the Chennai way', 8),
   ('idli-vada-combo', 'filter-coffee', 'Breakfast the Chennai way', 8),
   ('chicken-biryani', 'gulab-jamun', 'A sweet finish after biryani', 6),
-  ('dalma', 'chhena-poda', 'End an Odia meal the Odia way', 7),
-  ('pakhala-bhata', 'machha-besara', 'Pakhala with mustard fish is a summer ritual', 8),
-  ('machha-besara', 'pakhala-bhata', 'Pakhala with mustard fish is a summer ritual', 7),
-  ('mutton-kasa', 'rasagola', 'Rich mutton, then a light, spongy rasagola', 6),
-  ('chhena-poda', 'filter-coffee', 'Caramel cheesecake and coffee', 6),
-  ('dahibara-aloodum', 'masala-chai', 'The Cuttack evening snack, done right', 6)
+  ('chettinad-chicken', 'payasam', 'A sweet finish after the pepper', 6),
+  ('kerala-fish-curry', 'appam-stew', 'Appam soaks up the coconut gravy', 8),
+  ('appam-stew', 'filter-coffee', 'A Kerala breakfast, done right', 7),
+  ('prawn-pepper-fry', 'lemon-rice', 'Pepper prawns with tangy rice', 6),
+  ('mysore-pak', 'filter-coffee', 'Ghee sweet and strong coffee', 6)
 ) as v(a, b, reason, weight)
 join public.menu_items a on a.slug = v.a
 join public.menu_items b on b.slug = v.b
@@ -192,8 +189,8 @@ insert into public.tables (number, capacity) values (1, 2), (2, 2), (3, 4), (4, 
 insert into public.inventory_items (name, unit, qty, low_threshold) values
   ('Rice', 'kg', 80, 15), ('Urad Dal', 'kg', 25, 5), ('Potato', 'kg', 30, 8), ('Onion', 'kg', 25, 8),
   ('Paneer', 'kg', 6, 2), ('Cheese', 'kg', 3, 1), ('Milk', 'L', 40, 10), ('Curd', 'kg', 15, 5),
-  ('Chicken', 'kg', 12, 4), ('Mutton', 'kg', 2.5, 3), ('Prawns', 'kg', 3, 2), ('Rohu Fish', 'kg', 5, 2),
-  ('Coffee Powder', 'kg', 4, 1), ('Ghee', 'kg', 6, 2), ('Chhena', 'kg', 1.5, 2);
+  ('Chicken', 'kg', 12, 4), ('Prawns', 'kg', 1.5, 2), ('Seer Fish', 'kg', 5, 2), ('Coconut Milk', 'L', 8, 2),
+  ('Coffee Powder', 'kg', 4, 1), ('Ghee', 'kg', 6, 2), ('Gram Flour', 'kg', 5, 1);
 
 insert into public.recipe_ingredients (menu_item_id, inventory_item_id, qty_per_unit)
 select m.id, i.id, v.q
@@ -206,13 +203,14 @@ from (values
   ('medu-vada', 'Urad Dal', 0.06),
   ('chicken-biryani', 'Chicken', 0.18), ('chicken-biryani', 'Rice', 0.15),
   ('chicken-65', 'Chicken', 0.2),
-  ('mutton-kasa', 'Mutton', 0.25),
-  ('chingudi-malai-curry', 'Prawns', 0.15),
-  ('machha-besara', 'Rohu Fish', 0.2),
+  ('chettinad-chicken', 'Chicken', 0.2),
+  ('prawn-pepper-fry', 'Prawns', 0.15),
+  ('kerala-fish-curry', 'Seer Fish', 0.2), ('kerala-fish-curry', 'Coconut Milk', 0.1),
+  ('appam-stew', 'Rice', 0.08), ('appam-stew', 'Coconut Milk', 0.12),
   ('filter-coffee', 'Milk', 0.12), ('filter-coffee', 'Coffee Powder', 0.01),
   ('masala-chai', 'Milk', 0.12),
   ('curd-rice', 'Curd', 0.12), ('curd-rice', 'Rice', 0.1),
-  ('chhena-poda', 'Chhena', 0.12), ('rasagola', 'Chhena', 0.08)
+  ('mysore-pak', 'Ghee', 0.03), ('mysore-pak', 'Gram Flour', 0.03)
 ) as v(slug, inv, q)
 join public.menu_items m on m.slug = v.slug
 join public.inventory_items i on i.name = v.inv;
@@ -240,9 +238,9 @@ begin
           'email', now(), now(), now());
 end $$;
 
-select pg_temp.seed_user('11111111-1111-4111-8111-111111111111', 'owner@example.com', 'Owner@12345', 'Sasmita Mohapatra', '9437012345');
-select pg_temp.seed_user('22222222-2222-4222-8222-222222222222', 'staff@example.com', 'Staff@12345', 'Ramesh Behera', '9861023456');
-select pg_temp.seed_user('33333333-3333-4333-8333-333333333333', 'customer@example.com', 'Customer@12345', 'Ananya Das', '9938034567');
+select pg_temp.seed_user('11111111-1111-4111-8111-111111111111', 'owner@example.com', 'Owner@12345', 'Priya Raman', '9845012345');
+select pg_temp.seed_user('22222222-2222-4222-8222-222222222222', 'staff@example.com', 'Staff@12345', 'Arun Kumar', '9880023456');
+select pg_temp.seed_user('33333333-3333-4333-8333-333333333333', 'customer@example.com', 'Customer@12345', 'Ananya Iyer', '9900034567');
 
 update public.profiles set role = 'owner' where user_id = '11111111-1111-4111-8111-111111111111';
 update public.profiles set role = 'staff' where user_id = '22222222-2222-4222-8222-222222222222';
@@ -253,8 +251,8 @@ update public.profiles
 do $$
 declare
   firsts text[] := array['Aarav','Priya','Rohan','Sneha','Arjun','Kavya','Vikram','Ishita','Siddharth','Meera',
-                         'Aditya','Pooja','Rahul','Nandini','Karthik','Swati','Debasis','Lipsa','Sourav','Ritika'];
-  lasts text[] := array['Patnaik','Mishra','Iyer','Reddy','Nayak','Sahoo','Pillai','Panda','Rao','Mohanty'];
+                         'Aditya','Pooja','Rahul','Nandini','Karthik','Swati','Deepak','Lakshmi','Varun','Ritika'];
+  lasts text[] := array['Sharma','Menon','Iyer','Reddy','Nair','Gowda','Pillai','Shetty','Rao','Krishnan'];
   i int;
   uid uuid;
 begin
@@ -271,8 +269,8 @@ begin
 end $$;
 
 insert into public.addresses (user_id, label, line1, line2, city, pincode, lat, lng, is_default) values
-  ('33333333-3333-4333-8333-333333333333', 'Home', 'Flat 3B, Lotus Residency', 'Near Kalpana Square', 'Bhubaneswar', '751014', 20.2563, 85.8418, true),
-  ('33333333-3333-4333-8333-333333333333', 'Office', 'Infocity Tower 2, 4th Floor', 'Patia', 'Bhubaneswar', '751024', 20.3400, 85.8080, false);
+  ('33333333-3333-4333-8333-333333333333', 'Home', 'Flat 3B, Lotus Residency', '5th Block, Koramangala', 'Bengaluru', '560034', 12.9352, 77.6245, true),
+  ('33333333-3333-4333-8333-333333333333', 'Office', 'Embassy Golf Links, Tower 2', 'Intermediate Ring Road, Domlur', 'Bengaluru', '560071', 12.9539, 77.6440, false);
 
 update public.profiles p
    set default_address_id = a.id
@@ -280,7 +278,7 @@ update public.profiles p
  where a.user_id = p.user_id and a.is_default;
 
 insert into public.favorites (user_id, menu_item_id)
-select '33333333-3333-4333-8333-333333333333', id from public.menu_items where slug in ('masala-dosa', 'filter-coffee', 'chhena-poda');
+select '33333333-3333-4333-8333-333333333333', id from public.menu_items where slug in ('masala-dosa', 'filter-coffee', 'mysore-pak');
 
 -- ---------------------------------------------------------------------------
 -- ~90 days of synthetic orders
@@ -294,14 +292,14 @@ declare
   pool uuid[];
   hours int[] := array[7,8,8,9,9,9,10,11,12,12,13,13,13,14,14,15,18,19,19,20,20,20,20,21,21,22];
   methods text[] := array['upi','upi','upi','upi','upi','upi','card','card','card','netbanking','wallet'];
-  localities text[] := array['Saheed Nagar','Jaydev Vihar','Nayapalli','Patia','Kharavel Nagar','Unit 4','Chandrasekharpur','Old Town','Rasulgarh','Acharya Vihar'];
-  pincodes text[] := array['751007','751013','751012','751024','751001','751001','751016','751002','751010','751013'];
+  localities text[] := array['Indiranagar','Koramangala','Domlur','HAL 2nd Stage','Jeevan Bima Nagar','Ulsoor','CV Raman Nagar','HSR Layout','Whitefield','Old Airport Road'];
+  pincodes text[] := array['560038','560034','560071','560008','560075','560008','560093','560102','560066','560017'];
   cancel_reasons text[] := array['Customer changed mind','Item unavailable','Kitchen too busy','Address outside delivery area'];
   pos_comments text[] := array[
     'Absolutely loved the %s! Tastes just like home.',
     'The %s was crisp and perfect. Will order again.',
     'Generous portion of %s and super fresh.',
-    'Best %s in Bhubaneswar, hands down.',
+    'Best %s in Bengaluru, hands down.',
     'Quick delivery and the %s was still hot. Great job!',
     'Authentic flavours — the %s reminded me of my grandmother''s cooking.'];
   neu_comments text[] := array[
@@ -375,7 +373,7 @@ begin
                                  subtotal_paise, total_paise, created_at, razorpay_order_id)
       values (oid, 'ORD-' || to_char(d, 'YYYYMMDD') || '-' || lpad(seq::text, 4, '0'), cust, 'completed', ot,
               case when ot = 'delivery' then jsonb_build_object('label', 'Home', 'line1', (10 + floor(random() * 200))::int || ', ' || localities[loc],
-                   'city', 'Bhubaneswar', 'pincode', pincodes[loc]) end,
+                   'city', 'Bengaluru', 'pincode', pincodes[loc]) end,
               case when ot = 'dine_in' then 1 + floor(random() * 6)::int end,
               0, 0, ts, 'order_seed' || substr(md5(oid::text), 1, 14));
 
@@ -495,8 +493,8 @@ begin
           from public.order_items oi where oi.order_id = oid order by oi.line_total_paise desc limit 1;
         item_name := first_item.name_snapshot;
         r := random();
-        -- Mutton Kasa / Chicken Biryani on delivery skew negative (cold / oily) so complaints have a theme.
-        if item_name in ('Mutton Kasa', 'Chicken Biryani', 'Chicken 65') and ot = 'delivery' then
+        -- Chettinad Chicken / Chicken Biryani on delivery skew negative (cold / oily) so complaints have a theme.
+        if item_name in ('Chettinad Chicken', 'Chicken Biryani', 'Chicken 65') and ot = 'delivery' then
           rating := case when r < 0.30 then 5 when r < 0.50 then 4 when r < 0.65 then 3 when r < 0.85 then 2 else 1 end;
         else
           rating := case when r < 0.50 then 5 when r < 0.80 then 4 when r < 0.91 then 3 when r < 0.97 then 2 else 1 end;
@@ -527,6 +525,6 @@ values ('33333333-3333-4333-8333-333333333333', 2,
 
 insert into public.owner_alerts (type, title, body, severity, dedupe_key) values
   ('welcome', 'Welcome to your AI assistant', 'Ask me anything about sales, menu, orders or settings. Try: "How did we do today?"', 'info', 'welcome'),
-  ('low_stock', 'Low stock: Mutton Kasa', 'Only 4 portions left (threshold 5). Mutton inventory is 2.5 kg (threshold 3 kg).', 'warning', 'seed-low-stock');
+  ('low_stock', 'Low stock: Prawn Pepper Fry', 'Only 4 portions left (threshold 5). Prawn inventory is 1.5 kg (threshold 2 kg).', 'warning', 'seed-low-stock');
 
 select set_config('app.payment_context', '', false);

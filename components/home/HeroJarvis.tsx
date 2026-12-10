@@ -17,7 +17,7 @@ type Scene = { q: string; a: string; change?: { title: string; before: string; a
 /** A sample conversation with the owner's voice assistant (dishes from the demo menu). */
 const SCENES: Scene[] = [
   { q: "How many orders are waiting?", a: "Two. The oldest came in six minutes ago — shall I accept it?", change: { title: "Order #0142", before: "New", after: "Accepted · ready in 20 min" } },
-  { q: "What sold best this week?", a: "Masala Dosa, by a distance. Mutton Kasa is climbing fastest." },
+  { q: "What sold best this week?", a: "Masala Dosa, by a distance. Chettinad Chicken is climbing fastest." },
   { q: "Mark Idli sold out for today.", a: "Here's the change. Tap Confirm and it's done.", change: { title: "Idli", before: "Available", after: "Sold out today" } },
 ];
 
