@@ -110,7 +110,7 @@ export function useJarvis() {
     cur.closing = true;
     cur.timers.forEach(clearInterval);
     cur.mic?.stop();
-    cur.player?.flush();
+    cur.player?.close();
     if (cur.ws && cur.ws.readyState <= WebSocket.OPEN) cur.ws.close();
     void cur.ctx?.close().catch(() => undefined);
     s.current = { ...fresh(), closing: true };
@@ -259,6 +259,7 @@ export function useJarvis() {
     void ctx.resume();
     cur.ctx = ctx;
     const player = new PcmPlayer(ctx);
+    player.unlock();
     player.onDrained = () => {
       if (s.current !== cur || cur.agentSpeaking) return;
       setStatus((st) => (st === "speaking" ? "listening" : st));

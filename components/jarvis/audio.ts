@@ -135,6 +135,7 @@ export class PcmPlayer {
   private nextTime = 0;
   private sources = new Set<AudioBufferSourceNode>();
   private carry: Uint8Array | null = null;
+  private el: HTMLAudioElement | null = null;
   /** Called when everything queued has finished playing. */
   onDrained: (() => void) | null = null;
 
@@ -153,6 +154,40 @@ export class PcmPlayer {
     return this.sources.size > 0;
   }
 
+  /**
+   * Call inside the user's tap. Plays the voice through an <audio> element as well as Web Audio:
+   * iOS plays media elements even with the silent switch on (it mutes plain Web Audio), and some
+   * browsers keep a media element on the right output when the mic changes the audio route.
+   * If the element can't start, playback stays on the AudioContext's own output.
+   */
+  unlock() {
+    if (this.el || typeof Audio === "undefined" || typeof this.ctx.createMediaStreamDestination !== "function") return;
+    const dest = this.ctx.createMediaStreamDestination();
+    const el = new Audio();
+    el.autoplay = true;
+    el.srcObject = dest.stream;
+    this.el = el;
+    el.play()
+      .then(() => {
+        if (this.el !== el) return;
+        this.analyser.disconnect();
+        this.analyser.connect(dest);
+      })
+      .catch(() => {
+        this.el = null;
+      });
+  }
+
+  /** Stop the <audio> element (the AudioContext is closed by the caller). */
+  close() {
+    this.flush();
+    if (this.el) {
+      this.el.pause();
+      this.el.srcObject = null;
+      this.el = null;
+    }
+  }
+
   /** Queue a chunk of little-endian 16-bit PCM (chunks may split a sample). */
   enqueue(chunk: ArrayBuffer) {
     let bytes = new Uint8Array(chunk);
@@ -168,6 +203,8 @@ export class PcmPlayer {
       bytes = bytes.slice(0, -1);
     }
     if (!bytes.length) return;
+    // Browsers suspend audio after a tab switch, lock screen or phone call; wake it for each reply.
+    if (this.ctx.state !== "running") void this.ctx.resume().catch(() => undefined);
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
     const samples = new Float32Array(bytes.length / 2);
     for (let i = 0; i < samples.length; i++) samples[i] = view.getInt16(i * 2, true) / 0x8000;
